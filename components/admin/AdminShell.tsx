@@ -5,10 +5,10 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Briefcase,
+  ChevronLeft,
   ExternalLink,
   FileText,
   LayoutDashboard,
-  Leaf,
   LogOut,
   Menu,
   Newspaper,
@@ -58,32 +58,42 @@ function initialsFor(user: CmsUser) {
 function SidebarBody({
   user,
   pathname,
+  collapsed = false,
   onNavigate,
 }: {
   user: CmsUser;
   pathname: string | null;
+  collapsed?: boolean;
   onNavigate?: () => void;
 }) {
   return (
     <>
-      <div className="flex items-center gap-3 px-5 py-5">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-terracotta-500 text-white shadow-sm">
-          <Leaf className="size-5" strokeWidth={2.25} />
-        </span>
-        <div className="min-w-0">
-          <p className="font-display text-base font-bold leading-tight text-slate-900">
-            AcresxManna
-          </p>
-          <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-slate-400">
-            Content Manager
-          </p>
-        </div>
+      <div
+        className={cn(
+          "flex items-center px-5 py-5",
+          collapsed && "justify-center px-0",
+        )}
+      >
+        <img
+          src={
+            collapsed
+              ? "/brand/acres-manna-symbol.svg"
+              : "/brand/acres-manna-logo-horizontal.svg"
+          }
+          alt="AcresxManna"
+          className={cn(
+            "w-auto object-contain",
+            collapsed ? "h-9" : "h-9 max-w-[168px]",
+          )}
+        />
       </div>
 
-      <nav className="flex-1 space-y-1 px-3">
-        <p className="px-3 pb-1 pt-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-slate-400">
-          Manage
-        </p>
+      <nav className={cn("flex-1 space-y-1", collapsed ? "px-2" : "px-3")}>
+        {!collapsed && (
+          <p className="px-3 pb-1 pt-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-slate-400">
+            Manage
+          </p>
+        )}
         {NAV_ITEMS.filter((item) => !item.adminOnly || user.role === "ADMIN").map(
           (item) => {
             const active = isActive(pathname, item.href);
@@ -93,9 +103,11 @@ function SidebarBody({
                 key={item.href}
                 href={item.href}
                 onClick={onNavigate}
+                title={collapsed ? item.label : undefined}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-3 rounded-soft px-3 py-2.5 text-sm font-semibold transition-colors",
+                  collapsed && "justify-center px-0",
                   active
                     ? "bg-terracotta-500/10 text-terracotta-700"
                     : "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
@@ -108,34 +120,47 @@ function SidebarBody({
                   )}
                   strokeWidth={2}
                 />
-                {item.label}
+                {!collapsed && item.label}
               </Link>
             );
           },
         )}
       </nav>
 
-      <div className="border-t border-slate-100 p-4">
+      <div className={cn("border-t border-slate-100", collapsed ? "p-2" : "p-4")}>
         <Link
           href="/"
           onClick={onNavigate}
-          className="flex items-center gap-2 rounded-soft px-2 py-2 text-sm font-semibold text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+          title={collapsed ? "View live site" : undefined}
+          className={cn(
+            "flex items-center gap-2 rounded-soft px-2 py-2 text-sm font-semibold text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900",
+            collapsed && "justify-center px-0",
+          )}
         >
           <ExternalLink className="size-4 text-slate-400" strokeWidth={2} />
-          View live site
+          {!collapsed && "View live site"}
         </Link>
 
-        <div className="mt-3 flex items-center gap-3 rounded-soft bg-slate-50 p-3">
+        <div
+          className={cn(
+            "mt-3 flex items-center gap-3 rounded-soft",
+            collapsed ? "justify-center bg-transparent p-0" : "bg-slate-50 p-3",
+          )}
+        >
           <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-terracotta-500 text-xs font-bold text-white">
             {initialsFor(user)}
           </span>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-slate-900">
-              {user.name ?? "Signed in"}
-            </p>
-            <p className="truncate text-xs text-slate-400">{user.email}</p>
-          </div>
-          <RoleBadge role={user.role} />
+          {!collapsed && (
+            <>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-semibold text-slate-900">
+                  {user.name ?? "Signed in"}
+                </p>
+                <p className="truncate text-xs text-slate-400">{user.email}</p>
+              </div>
+              <RoleBadge role={user.role} />
+            </>
+          )}
         </div>
       </div>
     </>
@@ -168,6 +193,7 @@ export function AdminShell({
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
 
   async function signOut() {
     await authClient.signOut();
@@ -179,13 +205,39 @@ export function AdminShell({
     NAV_ITEMS.find((item) => isActive(pathname, item.href))?.label ?? "Content Manager";
 
   return (
-    <div className="min-h-screen bg-slate-50 lg:grid lg:grid-cols-[17.5rem_minmax(0,1fr)]">
+    <div
+      className={cn(
+        "min-h-screen bg-slate-50 lg:grid",
+        collapsed
+          ? "lg:grid-cols-[4.75rem_minmax(0,1fr)]"
+          : "lg:grid-cols-[17.5rem_minmax(0,1fr)]",
+      )}
+    >
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-screen flex-col border-e border-slate-200 bg-white lg:flex">
-        <SidebarBody user={user} pathname={pathname} />
-        <div className="border-t border-slate-100 px-4 pb-4">
-          <SignOutButton onSignOut={signOut} />
+      <aside className="relative sticky top-0 hidden h-screen flex-col border-e border-slate-200 bg-white lg:flex">
+        <SidebarBody user={user} pathname={pathname} collapsed={collapsed} />
+        <div
+          className={cn(
+            "border-t border-slate-100",
+            collapsed ? "px-2 pb-2" : "px-4 pb-4",
+          )}
+        >
+          <SignOutButton onSignOut={signOut} collapsed={collapsed} />
         </div>
+        <button
+          type="button"
+          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          onClick={() => setCollapsed((value) => !value)}
+          className="absolute -end-3 top-6 z-20 hidden size-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow-sm transition-colors hover:text-terracotta-600 lg:flex"
+        >
+          <ChevronLeft
+            className={cn(
+              "size-4 transition-transform duration-300",
+              collapsed && "rotate-180",
+            )}
+            strokeWidth={2.5}
+          />
+        </button>
       </aside>
 
       {/* Mobile drawer */}
@@ -249,15 +301,25 @@ export function AdminShell({
   );
 }
 
-function SignOutButton({ onSignOut }: { onSignOut: () => void }) {
+function SignOutButton({
+  onSignOut,
+  collapsed = false,
+}: {
+  onSignOut: () => void;
+  collapsed?: boolean;
+}) {
   return (
     <button
       type="button"
       onClick={onSignOut}
-      className="flex w-full items-center gap-2 rounded-soft px-2 py-2 text-sm font-semibold text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600"
+      title={collapsed ? "Sign out" : undefined}
+      className={cn(
+        "flex w-full items-center gap-2 rounded-soft px-2 py-2 text-sm font-semibold text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600",
+        collapsed && "justify-center px-0",
+      )}
     >
       <LogOut className="size-4" strokeWidth={2} />
-      Sign out
+      {!collapsed && "Sign out"}
     </button>
   );
 }
