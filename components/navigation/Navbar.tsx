@@ -22,6 +22,8 @@ const NAV_KEY_MAP: Record<string, string> = {
   "/global-markets": "globalMarkets",
   "/investors-partners": "investorsPartners",
   "/news-insights": "newsInsights",
+  "/careers": "careers",
+  "/blog": "blog",
   "/contact": "contact",
 };
 
@@ -33,6 +35,8 @@ const MORE_NAV_LINKS = NAV_LINKS.filter(({ href }) =>
     "/global-markets",
     "/investors-partners",
     "/news-insights",
+    "/careers",
+    "/blog",
   ].includes(href),
 );
 

@@ -643,6 +643,56 @@
       "comingSoonText": "Our first stories are coming soon.",
       "meantimeText": "In the meantime, explore our products or get in touch with our team.",
       "cta": "Contact Our Team"
+    },
+    "careers": {
+      "metadataTitle": "Careers",
+      "metadataDescription": "Explore open roles at AcresxManna and join a team building integrated African food production for global markets.",
+      "eyebrow": "Careers",
+      "heading": "Build African food for the world with us.",
+      "intro": "We are growing an integrated agro-processing and food manufacturing business. Explore our open roles and apply to join the team.",
+      "departmentLabel": "Department",
+      "locationLabel": "Location",
+      "employmentTypeLabel": "Employment type",
+      "viewRole": "View role",
+      "emptyEyebrow": "No open roles right now",
+      "emptyText": "We are not hiring for a specific role at the moment, but we are always glad to meet good people.",
+      "cta": "Contact Our Team",
+      "backToCareers": "Back to careers",
+      "applyHeading": "Apply for this role",
+      "applyIntro": "Tell us a little about yourself and why this role is a good fit. We will be in touch if your experience matches.",
+      "apply": {
+        "nameLabel": "Full name",
+        "emailLabel": "Email address",
+        "phoneLabel": "Phone number",
+        "linkedInLabel": "LinkedIn or portfolio URL",
+        "coverLetterLabel": "Cover letter",
+        "coverLetterPlaceholder": "Share your experience, what draws you to this role, and what you would bring to the team.",
+        "honeypotLabel": "Leave this field empty if you're human",
+        "privacyNote": "By applying you agree to us using your details to review your application, as explained in our Privacy Policy.",
+        "submitLabel": "Submit application",
+        "sendingLabel": "Sending…",
+        "successHeading": "Application received",
+        "successText": "Thank you for applying. Our team will review your details and get back to you if there is a match.",
+        "errorText": "Sorry, that did not send. Please try again or email us directly.",
+        "errorName": "Please enter your name.",
+        "errorEmail": "Please enter your email address.",
+        "errorEmailFormat": "That email does not look right. Could you check it?",
+        "errorMessage": "Please tell us a little more about yourself."
+      }
+    },
+    "blog": {
+      "metadataTitle": "Blog",
+      "metadataDescription": "Stories, updates and perspectives from AcresxManna on agro-processing, food manufacturing and African agricultural value addition.",
+      "eyebrow": "Blog",
+      "heading": "Stories and thinking from our work.",
+      "intro": "Follow the developments, partnerships and perspectives shaping our work in agro-processing, food manufacturing and agricultural value addition.",
+      "allCategories": "All",
+      "readMore": "Read more",
+      "byAuthor": "By {author}",
+      "backToBlog": "Back to blog",
+      "emptyEyebrow": "No posts yet",
+      "emptyText": "Our first stories are on the way. Check back soon.",
+      "cta": "Contact Our Team"
     }
   }
 }

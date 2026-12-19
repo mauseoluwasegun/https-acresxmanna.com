@@ -17,6 +17,8 @@ const EXPLORE_LINKS = [
   { key: "whatWeDo", href: "/what-we-do" },
   { key: "impact", href: "/impact" },
   { key: "globalMarkets", href: "/global-markets" },
+  { key: "careers", href: "/careers" },
+  { key: "blog", href: "/blog" },
   { key: "contactUs", href: "/contact" },
 ];
 

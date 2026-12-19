@@ -34,6 +34,8 @@ export const NAV_LINKS = [
   { label: "Global Markets", href: "/global-markets" },
   { label: "Investors & Partners", href: "/investors-partners" },
   { label: "News & Insights", href: "/news-insights" },
+  { label: "Careers", href: "/careers" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

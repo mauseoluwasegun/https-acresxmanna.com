@@ -13,6 +13,8 @@
     "skipToContent": "跳至内容"
   },
   "nav": {
+    "careers": "招聘",
+    "blog": "博客",
     "home": "首页",
     "about": "关于我们",
     "products": "产品",
@@ -318,6 +320,8 @@
     "trustGlobal": "全球物流"
   },
   "footer": {
+    "careers": "招聘",
+    "blog": "博客",
     "tagline": "将非洲的农业财富转化为美食。",
     "navigate": "导航",
     "footerProducts": "产品",
@@ -728,6 +732,56 @@
     }
   },
   "pages": {
+    "careers": {
+      "metadataTitle": "招聘",
+      "metadataDescription": "探索 AcresxManna 的职位空缺，加入一个为全球市场打造一体化非洲食品生产的团队。",
+      "eyebrow": "招聘",
+      "heading": "与我们携手为世界打造非洲食品。",
+      "intro": "我们正在发展一体化农业加工和食品制造业务。探索我们的职位空缺，申请加入团队。",
+      "departmentLabel": "部门",
+      "locationLabel": "地点",
+      "employmentTypeLabel": "雇佣类型",
+      "viewRole": "查看职位",
+      "emptyEyebrow": "目前没有空缺职位",
+      "emptyText": "我们目前没有招聘特定职位，但随时欢迎结识优秀的人才。",
+      "cta": "联系我们的团队",
+      "backToCareers": "返回招聘",
+      "applyHeading": "申请此职位",
+      "applyIntro": "请简单介绍一下自己，以及为什么这个职位适合你。如果你的经验匹配，我们会与你联系。",
+      "apply": {
+        "nameLabel": "全名",
+        "emailLabel": "电子邮箱",
+        "phoneLabel": "电话号码",
+        "linkedInLabel": "LinkedIn 或作品集链接",
+        "coverLetterLabel": "求职信",
+        "coverLetterPlaceholder": "分享你的经验、你为什么被这个职位吸引，以及你能为团队带来什么。",
+        "honeypotLabel": "如果你是真人，请将此字段留空",
+        "privacyNote": "提交申请即表示你同意我们使用你的信息来审核你的申请，具体如我们的隐私政策所述。",
+        "submitLabel": "提交申请",
+        "sendingLabel": "发送中…",
+        "successHeading": "申请已收到",
+        "successText": "感谢你的申请。我们的团队将审核你的信息，如有匹配会与你联系。",
+        "errorText": "抱歉，发送失败。请重试或直接给我们发邮件。",
+        "errorName": "请输入你的姓名。",
+        "errorEmail": "请输入你的电子邮箱。",
+        "errorEmailFormat": "该邮箱看起来不正确。请检查一下好吗？",
+        "errorMessage": "请再多介绍一些关于你自己的信息。"
+      }
+    },
+    "blog": {
+      "metadataTitle": "博客",
+      "metadataDescription": "来自 AcresxManna 的故事、动态和观点，涵盖农业加工、食品制造和非洲农业增值。",
+      "eyebrow": "博客",
+      "heading": "来自我们工作的故事与思考。",
+      "intro": "关注塑造我们在农业加工、食品制造和农业增值领域工作的动态、合作与观点。",
+      "allCategories": "全部",
+      "readMore": "阅读更多",
+      "byAuthor": "作者：{author}",
+      "backToBlog": "返回博客",
+      "emptyEyebrow": "暂无文章",
+      "emptyText": "我们的首批故事即将发布。请稍后再来查看。",
+      "cta": "联系我们的团队"
+    },
     "products": {
       "items": {
         "garri": {

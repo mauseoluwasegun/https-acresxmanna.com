@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/routing";
+import { Link, useRouter } from "@/i18n/routing";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -201,12 +201,12 @@ export function EnquiryForm({
       <p className="text-sm text-charcoal-700">
         {t.rich("privacyConsent", {
           privacy: (chunks) => (
-            <a
+            <Link
               href="/privacy"
               className="font-bold text-purple-700 underline underline-offset-4"
             >
               {chunks}
-            </a>
+            </Link>
           ),
         })}
       </p>

@@ -13,6 +13,8 @@
     "skipToContent": "Zum Inhalt springen"
   },
   "nav": {
+    "careers": "Karriere",
+    "blog": "Blog",
     "home": "Startseite",
     "about": "Über uns",
     "products": "Produkte",
@@ -318,6 +320,8 @@
     "trustGlobal": "Globale Logistik"
   },
   "footer": {
+    "careers": "Karriere",
+    "blog": "Blog",
     "tagline": "Afrikas landwirtschaftlichen Reichtum in großartiges Essen verwandeln.",
     "navigate": "Navigation",
     "footerProducts": "Produkte",
@@ -800,6 +804,56 @@
     }
   },
   "pages": {
+    "careers": {
+      "metadataTitle": "Karriere",
+      "metadataDescription": "Entdecken Sie offene Stellen bei AcresxManna und werden Sie Teil eines Teams, das eine integrierte afrikanische Lebensmittelproduktion für globale Märkte aufbaut.",
+      "eyebrow": "Karriere",
+      "heading": "Bauen Sie mit uns afrikanische Lebensmittel für die Welt.",
+      "intro": "Wir wachsen als integriertes Unternehmen in der Agrarverarbeitung und Lebensmittelherstellung. Entdecken Sie unsere offenen Stellen und bewerben Sie sich, um Teil des Teams zu werden.",
+      "departmentLabel": "Abteilung",
+      "locationLabel": "Standort",
+      "employmentTypeLabel": "Anstellungsart",
+      "viewRole": "Stelle ansehen",
+      "emptyEyebrow": "Derzeit keine offenen Stellen",
+      "emptyText": "Wir stellen momentan nicht für eine bestimmte Position ein, freuen uns aber immer, gute Menschen kennenzulernen.",
+      "cta": "Kontaktieren Sie unser Team",
+      "backToCareers": "Zurück zur Karriere",
+      "applyHeading": "Für diese Stelle bewerben",
+      "applyIntro": "Erzählen Sie uns kurz von sich und warum diese Stelle gut passt. Wir melden uns, wenn Ihre Erfahrung überzeugt.",
+      "apply": {
+        "nameLabel": "Vollständiger Name",
+        "emailLabel": "E-Mail-Adresse",
+        "phoneLabel": "Telefonnummer",
+        "linkedInLabel": "LinkedIn- oder Portfolio-URL",
+        "coverLetterLabel": "Anschreiben",
+        "coverLetterPlaceholder": "Teilen Sie Ihre Erfahrung, was Sie an dieser Stelle reizt und was Sie ins Team einbringen würden.",
+        "honeypotLabel": "Lassen Sie dieses Feld leer, wenn Sie ein Mensch sind",
+        "privacyNote": "Mit Ihrer Bewerbung stimmen Sie zu, dass wir Ihre Angaben zur Prüfung Ihrer Bewerbung verwenden, wie in unserer Datenschutzerklärung erläutert.",
+        "submitLabel": "Bewerbung absenden",
+        "sendingLabel": "Wird gesendet…",
+        "successHeading": "Bewerbung erhalten",
+        "successText": "Vielen Dank für Ihre Bewerbung. Unser Team prüft Ihre Angaben und meldet sich, wenn es passt.",
+        "errorText": "Leider konnte die Nachricht nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt.",
+        "errorName": "Bitte geben Sie Ihren Namen ein.",
+        "errorEmail": "Bitte geben Sie Ihre E-Mail-Adresse ein.",
+        "errorEmailFormat": "Diese E-Mail-Adresse sieht nicht korrekt aus. Könnten Sie sie prüfen?",
+        "errorMessage": "Bitte erzählen Sie uns etwas mehr über sich."
+      }
+    },
+    "blog": {
+      "metadataTitle": "Blog",
+      "metadataDescription": "Geschichten, Updates und Perspektiven von AcresxManna zu Agrarverarbeitung, Lebensmittelherstellung und afrikanischer landwirtschaftlicher Wertschöpfung.",
+      "eyebrow": "Blog",
+      "heading": "Geschichten und Gedanken aus unserer Arbeit.",
+      "intro": "Folgen Sie den Entwicklungen, Partnerschaften und Perspektiven, die unsere Arbeit in Agrarverarbeitung, Lebensmittelherstellung und landwirtschaftlicher Wertschöpfung prägen.",
+      "allCategories": "Alle",
+      "readMore": "Mehr lesen",
+      "byAuthor": "Von {author}",
+      "backToBlog": "Zurück zum Blog",
+      "emptyEyebrow": "Noch keine Beiträge",
+      "emptyText": "Unsere ersten Geschichten sind unterwegs. Schauen Sie bald wieder vorbei.",
+      "cta": "Kontaktieren Sie unser Team"
+    },
     "about": {
       "eyebrow": "Über AcresxManna",
       "heading": "Wir glauben, dass Afrika mehr Wert aus seiner Landwirtschaft ziehen sollte.",

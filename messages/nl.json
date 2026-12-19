@@ -13,6 +13,8 @@
     "skipToContent": "Ga naar de inhoud"
   },
   "nav": {
+    "careers": "Carrière",
+    "blog": "Blog",
     "home": "Home",
     "about": "Over ons",
     "products": "Producten",
@@ -318,6 +320,8 @@
     "trustGlobal": "Wereldwijde logistiek"
   },
   "footer": {
+    "careers": "Carrière",
+    "blog": "Blog",
     "tagline": "We transformeren de agrarische rijkdom van Afrika in geweldig eten.",
     "navigate": "Navigeer",
     "footerProducts": "Producten",
@@ -728,6 +732,56 @@
     }
   },
   "pages": {
+    "careers": {
+      "metadataTitle": "Carrière",
+      "metadataDescription": "Ontdek open posities bij AcresxManna en sluit je aan bij een team dat een geïntegreerde Afrikaanse voedselproductie voor wereldmarkten opbouwt.",
+      "eyebrow": "Carrière",
+      "heading": "Bouw samen met ons Afrikaans voedsel voor de wereld.",
+      "intro": "Wij groeien als een geïntegreerd bedrijf in agroverwerking en voedselproductie. Bekijk onze open posities en solliciteer om je bij het team te voegen.",
+      "departmentLabel": "Afdeling",
+      "locationLabel": "Locatie",
+      "employmentTypeLabel": "Dienstverband",
+      "viewRole": "Vacature bekijken",
+      "emptyEyebrow": "Momenteel geen open posities",
+      "emptyText": "We werven op dit moment niet voor een specifieke functie, maar we maken graag kennis met goede mensen.",
+      "cta": "Neem contact op met ons team",
+      "backToCareers": "Terug naar carrière",
+      "applyHeading": "Solliciteer voor deze functie",
+      "applyIntro": "Vertel ons kort iets over jezelf en waarom deze functie goed past. We nemen contact op als je ervaring aansluit.",
+      "apply": {
+        "nameLabel": "Volledige naam",
+        "emailLabel": "E-mailadres",
+        "phoneLabel": "Telefoonnummer",
+        "linkedInLabel": "LinkedIn- of portfolio-URL",
+        "coverLetterLabel": "Motivatiebrief",
+        "coverLetterPlaceholder": "Deel je ervaring, wat je aantrekt in deze functie en wat je aan het team zou bijdragen.",
+        "honeypotLabel": "Laat dit veld leeg als je een mens bent",
+        "privacyNote": "Door te solliciteren stem je ermee in dat wij je gegevens gebruiken om je sollicitatie te beoordelen, zoals uitgelegd in ons Privacybeleid.",
+        "submitLabel": "Sollicitatie versturen",
+        "sendingLabel": "Verzenden…",
+        "successHeading": "Sollicitatie ontvangen",
+        "successText": "Bedankt voor je sollicitatie. Ons team beoordeelt je gegevens en neemt contact op als er een match is.",
+        "errorText": "Sorry, het verzenden is mislukt. Probeer het opnieuw of mail ons rechtstreeks.",
+        "errorName": "Vul je naam in.",
+        "errorEmail": "Vul je e-mailadres in.",
+        "errorEmailFormat": "Dat e-mailadres ziet er niet goed uit. Kun je het controleren?",
+        "errorMessage": "Vertel ons iets meer over jezelf."
+      }
+    },
+    "blog": {
+      "metadataTitle": "Blog",
+      "metadataDescription": "Verhalen, updates en perspectieven van AcresxManna over agroverwerking, voedselproductie en Afrikaanse agrarische waardetoevoeging.",
+      "eyebrow": "Blog",
+      "heading": "Verhalen en ideeën uit ons werk.",
+      "intro": "Volg de ontwikkelingen, partnerschappen en perspectieven die ons werk in agroverwerking, voedselproductie en agrarische waardetoevoeging vormgeven.",
+      "allCategories": "Alle",
+      "readMore": "Lees meer",
+      "byAuthor": "Door {author}",
+      "backToBlog": "Terug naar blog",
+      "emptyEyebrow": "Nog geen berichten",
+      "emptyText": "Onze eerste verhalen zijn onderweg. Kom snel terug.",
+      "cta": "Neem contact op met ons team"
+    },
     "products": {
       "items": {
         "garri": {

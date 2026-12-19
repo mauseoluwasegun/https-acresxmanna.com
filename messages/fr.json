@@ -13,6 +13,8 @@
     "skipToContent": "Passer au contenu"
   },
   "nav": {
+    "careers": "Carrières",
+    "blog": "Blog",
     "home": "Accueil",
     "about": "À propos",
     "products": "Produits",
@@ -318,6 +320,8 @@
     "trustGlobal": "Expédition et logistique mondiales"
   },
   "footer": {
+    "careers": "Carrières",
+    "blog": "Blog",
     "tagline": "Transformer la richesse agricole de l'Afrique en grande alimentation pour les communautés locales et les tables du monde entier.",
     "navigate": "Navigation",
     "footerProducts": "Produits",
@@ -720,6 +724,56 @@
     }
   },
   "pages": {
+    "careers": {
+      "metadataTitle": "Carrières",
+      "metadataDescription": "Découvrez les postes ouverts chez AcresxManna et rejoignez une équipe qui bâtit une production alimentaire africaine intégrée pour les marchés mondiaux.",
+      "eyebrow": "Carrières",
+      "heading": "Construisez avec nous une alimentation africaine pour le monde.",
+      "intro": "Nous développons une entreprise intégrée de transformation agroalimentaire et de fabrication d'aliments. Découvrez nos postes ouverts et postulez pour rejoindre l'équipe.",
+      "departmentLabel": "Département",
+      "locationLabel": "Lieu",
+      "employmentTypeLabel": "Type de contrat",
+      "viewRole": "Voir le poste",
+      "emptyEyebrow": "Aucun poste ouvert pour le moment",
+      "emptyText": "Nous ne recrutons pas pour un poste précis actuellement, mais nous sommes toujours ravis de rencontrer de bonnes personnes.",
+      "cta": "Contactez notre équipe",
+      "backToCareers": "Retour aux carrières",
+      "applyHeading": "Postuler à ce poste",
+      "applyIntro": "Parlez-nous un peu de vous et de pourquoi ce poste vous convient. Nous vous contacterons si votre expérience correspond.",
+      "apply": {
+        "nameLabel": "Nom complet",
+        "emailLabel": "Adresse e-mail",
+        "phoneLabel": "Numéro de téléphone",
+        "linkedInLabel": "URL LinkedIn ou portfolio",
+        "coverLetterLabel": "Lettre de motivation",
+        "coverLetterPlaceholder": "Partagez votre expérience, ce qui vous attire dans ce poste et ce que vous apporteriez à l'équipe.",
+        "honeypotLabel": "Laissez ce champ vide si vous êtes humain",
+        "privacyNote": "En postulant, vous acceptez que nous utilisions vos informations pour examiner votre candidature, comme expliqué dans notre Politique de confidentialité.",
+        "submitLabel": "Envoyer la candidature",
+        "sendingLabel": "Envoi…",
+        "successHeading": "Candidature reçue",
+        "successText": "Merci pour votre candidature. Notre équipe examinera vos informations et vous recontactera en cas de correspondance.",
+        "errorText": "Désolé, l'envoi a échoué. Veuillez réessayer ou nous écrire directement.",
+        "errorName": "Veuillez saisir votre nom.",
+        "errorEmail": "Veuillez saisir votre adresse e-mail.",
+        "errorEmailFormat": "Cette adresse e-mail semble incorrecte. Pourriez-vous la vérifier ?",
+        "errorMessage": "Dites-nous en un peu plus sur vous."
+      }
+    },
+    "blog": {
+      "metadataTitle": "Blog",
+      "metadataDescription": "Histoires, actualités et points de vue d'AcresxManna sur la transformation agroalimentaire, la fabrication d'aliments et la valeur ajoutée agricole africaine.",
+      "eyebrow": "Blog",
+      "heading": "Histoires et réflexions issues de notre travail.",
+      "intro": "Suivez les développements, les partenariats et les perspectives qui façonnent notre travail en transformation agroalimentaire, fabrication d'aliments et valeur ajoutée agricole.",
+      "allCategories": "Toutes",
+      "readMore": "Lire la suite",
+      "byAuthor": "Par {author}",
+      "backToBlog": "Retour au blog",
+      "emptyEyebrow": "Aucun article pour l'instant",
+      "emptyText": "Nos premières histoires sont en route. Revenez bientôt.",
+      "cta": "Contactez notre équipe"
+    },
     "products": {
       "items": {
         "garri": {

@@ -301,6 +301,177 @@ export function buildAutoReplyHtml(data: EnquiryEmailData): string {
 </html>`.trim();
 }
 
+/* ────────────────────────────────────────────────────────
+ * CAREERS APPLICATION EMAILS
+ * Sent when a candidate applies for a published job posting.
+ * ──────────────────────────────────────────────────────── */
+
+export type ApplicationEmailData = {
+  jobTitle: string;
+  jobSlug: string;
+  name: string;
+  email: string;
+  phone?: string;
+  linkedIn?: string;
+  coverLetter: string;
+  receivedAt: string;
+};
+
+export function buildApplicationSubject(data: ApplicationEmailData): string {
+  return `[AcresxManna] Application — ${data.jobTitle} — ${data.name}`;
+}
+
+export function buildApplicationHtml(data: ApplicationEmailData): string {
+  const rows: { label: string; value: string }[] = [
+    { label: "Role", value: escapeHtml(data.jobTitle) },
+    { label: "Name", value: escapeHtml(data.name) },
+    {
+      label: "Email",
+      value: `<a href="mailto:${escapeHtml(data.email)}" style="color:#594B9A;font-weight:700;">${escapeHtml(data.email)}</a>`,
+    },
+  ];
+
+  if (data.phone) rows.push({ label: "Phone", value: escapeHtml(data.phone) });
+  if (data.linkedIn)
+    rows.push({ label: "LinkedIn", value: escapeHtml(data.linkedIn) });
+
+  rows.push({
+    label: "Received At",
+    value: new Date(data.receivedAt).toLocaleString("en-GB", {
+      dateStyle: "full",
+      timeStyle: "short",
+    }),
+  });
+
+  const rowsHtml = rows
+    .map(
+      (r) => `
+      <tr>
+        <td style="padding:12px 16px;font-weight:700;color:#1a1a1a;border-bottom:1px solid #f0ebe3;white-space:nowrap;vertical-align:top;font-size:14px;">${r.label}</td>
+        <td style="padding:12px 16px;color:#333;border-bottom:1px solid #f0ebe3;vertical-align:top;font-size:14px;">${r.value}</td>
+      </tr>`
+    )
+    .join("");
+
+  return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>New Job Application – AcresxManna</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f5f3ee;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f5f3ee;">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.06);">
+          <tr>
+            <td style="background:#594B9A;padding:28px 32px;">
+              <h1 style="margin:0;font-size:22px;font-weight:800;color:#ffffff;letter-spacing:-0.3px;">🌾 AcresxManna</h1>
+              <p style="margin:6px 0 0;font-size:14px;color:rgba(255,255,255,0.85);">New application for ${escapeHtml(data.jobTitle)}</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:24px 32px 8px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-radius:12px;border:1px solid #f0ebe3;overflow:hidden;">
+                ${rowsHtml}
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:16px 32px 24px;">
+              <h2 style="margin:0 0 12px;font-size:15px;font-weight:700;color:#1a1a1a;">Cover letter</h2>
+              <div style="background-color:#faf8f4;border-radius:12px;padding:20px;border-left:4px solid #594B9A;">
+                <p style="margin:0;font-size:15px;line-height:1.65;color:#333;white-space:pre-wrap;">${escapeHtml(data.coverLetter)}</p>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:0 32px 28px;">
+              <a href="mailto:${escapeHtml(data.email)}?subject=Re:%20Your%20application%20-%20AcresxManna" style="display:inline-block;background:#FDDC42;color:#594B9A;font-weight:800;font-size:14px;padding:14px 36px;border-radius:999px;text-decoration:none;">
+                ↩ Reply to ${escapeHtml(data.name)}
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#faf8f4;padding:20px 32px;border-top:1px solid #f0ebe3;">
+              <p style="margin:0;font-size:12px;color:#999;text-align:center;">
+                This application was submitted from the careers page on <strong>acresxmanna.com</strong>.
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`.trim();
+}
+
+export function buildApplicationAutoReplySubject(
+  data: ApplicationEmailData,
+): string {
+  return `We've received your application — ${data.jobTitle}`;
+}
+
+export function buildApplicationAutoReplyHtml(
+  data: ApplicationEmailData,
+): string {
+  const firstName = getFirstName(data.name);
+
+  return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Application received – AcresxManna</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f5f3ee;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f5f3ee;">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.06);">
+          <tr>
+            <td style="background:#594B9A;padding:28px 32px;text-align:center;">
+              <h1 style="margin:0;font-size:24px;font-weight:800;color:#ffffff;letter-spacing:-0.3px;">🌾 AcresxManna</h1>
+              <p style="margin:8px 0 0;font-size:13px;color:rgba(255,255,255,0.75);letter-spacing:0.5px;text-transform:uppercase;">Redefining the African Agro-food Market Globally</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:32px 32px 16px;">
+              <h2 style="margin:0 0 16px;font-size:20px;font-weight:700;color:#1a1a1a;">Hi ${escapeHtml(firstName)},</h2>
+              <p style="margin:0 0 20px;font-size:15px;line-height:1.7;color:#444;">
+                Thank you for applying for the <strong>${escapeHtml(data.jobTitle)}</strong> role. We have received your application and our team will review it carefully.
+              </p>
+              <p style="margin:0 0 20px;font-size:15px;line-height:1.7;color:#444;">
+                If your experience is a good match, we will be in touch about next steps. In the meantime, you can learn more about how we are building African food for the world.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:0 32px 32px;">
+              <a href="https://acresxmanna.com/about" style="display:inline-block;background:#FDDC42;color:#594B9A;font-weight:800;font-size:14px;padding:14px 28px;border-radius:999px;text-decoration:none;">About AcresxManna</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#594B9A;padding:24px 32px;text-align:center;">
+              <p style="margin:0;font-size:13px;color:rgba(255,255,255,0.85);">
+                <a href="https://acresxmanna.com" style="color:#FDDC42;text-decoration:none;font-weight:700;">acresxmanna.com</a>
+                &nbsp;·&nbsp;
+                <a href="mailto:info@acresxmanna.com" style="color:rgba(255,255,255,0.85);text-decoration:none;">info@acresxmanna.com</a>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`.trim();
+}
+
 /* ──── Helpers ──── */
 
 function escapeHtml(text: string): string {

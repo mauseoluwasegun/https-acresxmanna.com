@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PatternDivider } from "@/components/animations/PatternDivider";
+import { Link } from "@/i18n/routing";
 import { CONTACT_EMAIL } from "@/lib/constants";
 
 export async function generateMetadata({
@@ -156,12 +157,12 @@ export default async function PrivacyPage() {
             <p>
               {t.rich("cookiesBody", {
                 link: (chunks) => (
-                  <a
+                  <Link
                     href="/cookies"
                     className="font-bold text-purple-700 underline underline-offset-4"
                   >
                     {chunks}
-                  </a>
+                  </Link>
                 ),
               })}
             </p>

@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "keywords": [
     "acres-x-manna",
@@ -19,8 +19,11 @@
   "author": "",
   "license": "UNLICENSED",
   "dependencies": {
+    "@convex-dev/better-auth": "^0.13.1",
     "@swc/core": "1.13.0",
+    "better-auth": "^1.7.30",
     "clsx": "^2.1.1",
+    "convex": "^1.52.0",
     "framer-motion": "^14.0.0",
     "gsap": "^3.15.0",
     "lucide-react": "^1.52.0",
@@ -29,12 +32,15 @@
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "resend": "^6.33.0",
-    "tailwind-merge": "^3.7.0"
+    "sanitize-html": "^2.19.0",
+    "tailwind-merge": "^3.7.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.4",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/sanitize-html": "^2.16.2",
     "autoprefixer": "^10.6.1",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.0",

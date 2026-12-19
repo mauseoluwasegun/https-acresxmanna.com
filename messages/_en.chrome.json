@@ -5,7 +5,9 @@
     "primaryAria": "Primary",
     "openMenu": "Open menu",
     "mobileAria": "Mobile",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "careers": "Careers",
+    "blog": "Blog"
   },
   "footer": {
     "brandHomeAria": "AcresxManna — Home",
@@ -14,6 +16,8 @@
     "exploreHeading": "Explore",
     "aboutUs": "About Us",
     "contactUs": "Contact Us",
+    "careers": "Careers",
+    "blog": "Blog",
     "brandsHeading": "Our Brands",
     "brand1Label": "UncleTobi's Farmers",
     "brand2Label": "Maluaza Foods Co.",
