@@ -6,14 +6,19 @@ import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import type { Doc, Id } from "@/convex/_generated/dataModel";
 import { routing } from "@/i18n/routing";
+import { Save, Trash } from "lucide-react";
 import { RichTextEditor } from "@/components/admin/RichTextEditor";
 import {
+  Alert,
+  DangerButton,
   Field,
   GhostButton,
   LocaleSelect,
+  PageHeader,
   Panel,
   PrimaryButton,
   Select,
+  Spinner,
   StatusBadge,
   TextInput,
 } from "@/components/admin/ui";
@@ -130,33 +135,29 @@ function JobFormFields({
       }}
       className="space-y-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <h1 className="font-display text-2xl font-bold text-slate-900">
-            {jobId ? "Edit job posting" : "New job posting"}
-          </h1>
-          <StatusBadge status={status} />
-        </div>
-        <div className="flex items-center gap-2">
-          {jobId && (
-            <GhostButton onClick={onDelete} disabled={busy}>
-              Delete
+      <PageHeader
+        title={jobId ? "Edit job posting" : "New job posting"}
+        badge={<StatusBadge status={status} />}
+        actions={
+          <>
+            {jobId && (
+              <DangerButton onClick={onDelete} disabled={busy}>
+                <Trash className="size-4" strokeWidth={2} />
+                Delete
+              </DangerButton>
+            )}
+            <GhostButton onClick={() => router.push("/admin/jobs")} disabled={busy}>
+              Cancel
             </GhostButton>
-          )}
-          <GhostButton onClick={() => router.push("/admin/jobs")} disabled={busy}>
-            Cancel
-          </GhostButton>
-          <PrimaryButton type="submit" disabled={busy}>
-            {busy ? "Saving…" : "Save"}
-          </PrimaryButton>
-        </div>
-      </div>
+            <PrimaryButton type="submit" disabled={busy}>
+              {busy ? <Spinner /> : <Save className="size-4" strokeWidth={2.5} />}
+              {busy ? "Saving…" : "Save"}
+            </PrimaryButton>
+          </>
+        }
+      />
 
-      {error && (
-        <p role="alert" className="rounded-soft bg-red-50 px-3 py-2 text-sm text-red-700">
-          {error}
-        </p>
-      )}
+      {error && <Alert tone="error">{error}</Alert>}
 
       <Panel title="Details">
         <div className="grid gap-5 sm:grid-cols-2">

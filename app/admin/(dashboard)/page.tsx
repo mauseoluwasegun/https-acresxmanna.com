@@ -3,7 +3,14 @@
 import Link from "next/link";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
-import { Panel } from "@/components/admin/ui";
+import {
+  ArrowUpRight,
+  Briefcase,
+  FileText,
+  Newspaper,
+  Plus,
+} from "lucide-react";
+import { PageHeader, Panel, PrimaryLink, Skeleton } from "@/components/admin/ui";
 
 export default function AdminOverviewPage() {
   const pages = useQuery(api.pages.listAll);
@@ -15,69 +22,105 @@ export default function AdminOverviewPage() {
       title: "Pages",
       href: "/admin/pages",
       newHref: "/admin/pages/new",
+      icon: FileText,
       records: pages,
     },
     {
       title: "Job Postings",
       href: "/admin/jobs",
       newHref: "/admin/jobs/new",
+      icon: Briefcase,
       records: jobs,
     },
     {
       title: "Blog Posts",
       href: "/admin/blog",
       newHref: "/admin/blog/new",
+      icon: Newspaper,
       records: posts,
     },
   ];
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900">Overview</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Manage the pages, open roles and blog posts published on the site.
-        </p>
-      </div>
+      <PageHeader
+        title="Overview"
+        description="Manage the pages, open roles and blog posts published on the site."
+        actions={
+          <PrimaryLink href="/admin/blog/new">
+            <Plus className="size-4" strokeWidth={2.5} />
+            New post
+          </PrimaryLink>
+        }
+      />
 
       <div className="grid gap-5 sm:grid-cols-3">
         {sections.map((section) => {
+          const Icon = section.icon;
           const total = section.records?.length;
           const published = section.records?.filter(
             (record) => record.status === "PUBLISHED",
           ).length;
 
           return (
-            <Panel
+            <Link
               key={section.title}
-              title={section.title}
-              actions={
-                <Link
-                  href={section.newHref}
-                  className="text-sm font-bold text-terracotta-600 hover:text-terracotta-700"
-                >
-                  + New
-                </Link>
-              }
+              href={section.href}
+              className="group rounded-soft-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-card-hover"
             >
-              <p className="font-display text-4xl font-bold text-slate-900">
-                {total ?? "—"}
+              <div className="flex items-start justify-between">
+                <span className="flex size-11 items-center justify-center rounded-xl bg-terracotta-500/10 text-terracotta-600">
+                  <Icon className="size-5" strokeWidth={2} />
+                </span>
+                <ArrowUpRight
+                  className="size-4 text-slate-300 transition group-hover:text-terracotta-500"
+                  strokeWidth={2}
+                />
+              </div>
+
+              <p className="mt-5 text-sm font-semibold text-slate-500">
+                {section.title}
               </p>
-              <p className="mt-1 text-sm text-slate-500">
+
+              {total === undefined ? (
+                <Skeleton className="mt-2 h-8 w-16" />
+              ) : (
+                <p className="mt-1 font-display text-3xl font-bold tracking-tight text-slate-900">
+                  {total}
+                </p>
+              )}
+
+              <p className="mt-1 text-xs text-slate-400">
                 {published === undefined
                   ? "Loading…"
                   : `${published} published · ${total ?? 0} total`}
               </p>
-              <Link
-                href={section.href}
-                className="mt-4 inline-block text-sm font-semibold text-slate-600 hover:text-slate-900"
-              >
-                View all →
-              </Link>
-            </Panel>
+            </Link>
           );
         })}
       </div>
+
+      <Panel title="Quick actions">
+        <div className="grid gap-3 sm:grid-cols-3">
+          {sections.map((section) => {
+            const Icon = section.icon;
+            return (
+              <Link
+                key={section.newHref}
+                href={section.newHref}
+                className="flex items-center gap-3 rounded-soft border border-slate-200 px-4 py-3 transition hover:border-terracotta-500/40 hover:bg-terracotta-500/5"
+              >
+                <span className="flex size-9 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                  <Icon className="size-4" strokeWidth={2} />
+                </span>
+                <span className="text-sm font-semibold text-slate-700">
+                  New {section.title.toLowerCase().replace(" postings", " posting")}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </Panel>
     </div>
   );
 }

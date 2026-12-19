@@ -1,7 +1,9 @@
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
+import { internal } from "./_generated/api";
 import { localeValidator, statusValidator } from "./schema";
 import { requireEditor } from "./lib/authz";
+import { slugify } from "./lib/translation";
 
 const jobFields = {
   slug: v.string(),
@@ -14,16 +16,28 @@ const jobFields = {
   status: statusValidator,
 };
 
-/** Public: open roles for one locale. */
+/** Public: open roles for one locale, falling back to English when untranslated. */
 export const listPublished = query({
   args: { locale: localeValidator },
-  handler: async (ctx, { locale }) =>
-    await ctx.db
+  handler: async (ctx, { locale }) => {
+    const rows = await ctx.db
       .query("jobPostings")
       .withIndex("by_locale_status", (q) =>
         q.eq("locale", locale).eq("status", "PUBLISHED"),
       )
-      .take(200),
+      .take(200);
+
+    if (rows.length > 0 || locale === "en") return rows;
+
+    // Background translation has not produced this locale yet — show the
+    // English roles rather than an empty page.
+    return await ctx.db
+      .query("jobPostings")
+      .withIndex("by_locale_status", (q) =>
+        q.eq("locale", "en").eq("status", "PUBLISHED"),
+      )
+      .take(200);
+  },
 });
 
 /** Public: a single open role. Drafts are never returned. */
@@ -36,7 +50,16 @@ export const getPublished = query({
         q.eq("slug", slug).eq("locale", locale),
       )
       .unique();
-    return doc && doc.status === "PUBLISHED" ? doc : null;
+    if (doc && doc.status === "PUBLISHED") return doc;
+    if (locale === "en") return null;
+
+    const fallback = await ctx.db
+      .query("jobPostings")
+      .withIndex("by_slug_locale", (q) =>
+        q.eq("slug", slug).eq("locale", "en"),
+      )
+      .unique();
+    return fallback && fallback.status === "PUBLISHED" ? fallback : null;
   },
 });
 
@@ -61,7 +84,20 @@ export const create = mutation({
   args: jobFields,
   handler: async (ctx, args) => {
     const { user } = await requireEditor(ctx);
-    return await ctx.db.insert("jobPostings", { ...args, updatedBy: user._id });
+    const id = await ctx.db.insert("jobPostings", {
+      ...args,
+      departmentKey: slugify(args.department),
+      sourceLocale: args.locale,
+      translationGroup: crypto.randomUUID(),
+      translatedBy: "HUMAN",
+      updatedBy: user._id,
+    });
+
+    // Publishing schedules the background translation into the other locales.
+    if (args.status === "PUBLISHED") {
+      await ctx.scheduler.runAfter(0, internal.translate.job, { id });
+    }
+    return id;
   },
 });
 
@@ -69,7 +105,19 @@ export const update = mutation({
   args: { id: v.id("jobPostings"), ...jobFields },
   handler: async (ctx, { id, ...fields }) => {
     const { user } = await requireEditor(ctx);
-    await ctx.db.patch("jobPostings", id, { ...fields, updatedBy: user._id });
+    const existing = await ctx.db.get("jobPostings", id);
+    if (!existing) throw new Error("Job posting not found.");
+
+    await ctx.db.patch("jobPostings", id, {
+      ...fields,
+      departmentKey: slugify(fields.department),
+      sourceLocale: existing.sourceLocale ?? fields.locale,
+      updatedBy: user._id,
+    });
+
+    if (fields.status === "PUBLISHED" && existing.translatedBy !== "MACHINE") {
+      await ctx.scheduler.runAfter(0, internal.translate.job, { id });
+    }
   },
 });
 
@@ -77,14 +125,36 @@ export const setStatus = mutation({
   args: { id: v.id("jobPostings"), status: statusValidator },
   handler: async (ctx, { id, status }) => {
     const { user } = await requireEditor(ctx);
+    const existing = await ctx.db.get("jobPostings", id);
+    if (!existing) throw new Error("Job posting not found.");
+
     await ctx.db.patch("jobPostings", id, { status, updatedBy: user._id });
+
+    if (status === "PUBLISHED" && existing.translatedBy !== "MACHINE") {
+      await ctx.scheduler.runAfter(0, internal.translate.job, { id });
+    }
   },
 });
 
+/** Deleting a posting also removes every machine translation of it. */
 export const remove = mutation({
   args: { id: v.id("jobPostings") },
   handler: async (ctx, { id }) => {
     await requireEditor(ctx);
+    const doc = await ctx.db.get("jobPostings", id);
+
+    if (doc?.translationGroup) {
+      const siblings = await ctx.db
+        .query("jobPostings")
+        .withIndex("by_translationGroup", (q) =>
+          q.eq("translationGroup", doc.translationGroup),
+        )
+        .take(50);
+      for (const sibling of siblings) {
+        if (sibling._id !== id) await ctx.db.delete("jobPostings", sibling._id);
+      }
+    }
+
     await ctx.db.delete("jobPostings", id);
   },
 });

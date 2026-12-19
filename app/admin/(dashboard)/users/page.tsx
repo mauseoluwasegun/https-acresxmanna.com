@@ -4,12 +4,18 @@ import { useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
+import { KeyRound, Trash, UserPlus, Users } from "lucide-react";
 import {
+  Alert,
+  DangerButton,
+  EmptyState,
   Field,
-  GhostButton,
+  PageHeader,
   Panel,
   PrimaryButton,
   Select,
+  Skeleton,
+  Spinner,
   TextInput,
 } from "@/components/admin/ui";
 
@@ -71,40 +77,53 @@ export default function AdminUsersPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl font-bold text-slate-900">Users &amp; Roles</h1>
+      <PageHeader
+        title="Users & Roles"
+        description="Control who can sign in to the content manager and what they can do."
+      />
 
-      {error && (
-        <p role="alert" className="rounded-soft bg-red-50 px-3 py-2 text-sm text-red-700">
-          {error}
-        </p>
-      )}
+      {error && <Alert tone="error">{error}</Alert>}
 
-      <Panel title="Provisioned users">
+      <Panel title="Provisioned users" padded={false}>
         {users === undefined ? (
-          <p className="text-sm text-slate-500">Loading…</p>
+          <div className="space-y-3 p-6">
+            {Array.from({ length: 3 }).map((_, index) => (
+              <Skeleton key={index} className="h-9 w-full" />
+            ))}
+          </div>
         ) : users.length === 0 ? (
-          <p className="text-sm text-slate-500">
-            No CMS users yet. Create the first administrator from the Convex dashboard.
-          </p>
+          <EmptyState
+            icon={Users}
+            title="No CMS users yet"
+            description="Grant a role to the signed-up account using the form below."
+          />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-start text-sm">
+            <table className="w-full min-w-[720px] text-start text-sm">
               <thead>
-                <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-400">
-                  <th className="px-3 py-2 text-start">User ID</th>
-                  <th className="px-3 py-2 text-start">Email</th>
-                  <th className="px-3 py-2 text-start">Role</th>
-                  <th className="px-3 py-2 text-end">Access</th>
+                <tr className="border-b border-slate-100 bg-slate-50/70">
+                  <th className="px-6 py-3 text-start text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    User ID
+                  </th>
+                  <th className="px-6 py-3 text-start text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Email
+                  </th>
+                  <th className="px-6 py-3 text-start text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Role
+                  </th>
+                  <th className="px-6 py-3 text-end text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Access
+                  </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-slate-100">
                 {users.map((user) => (
-                  <tr key={user._id} className="border-b border-slate-100 last:border-0">
-                    <td className="px-3 py-3 font-mono text-xs text-slate-500">
+                  <tr key={user._id} className="transition-colors hover:bg-slate-50/70">
+                    <td className="px-6 py-4 font-mono text-xs text-slate-500">
                       {user.userId}
                     </td>
-                    <td className="px-3 py-3 text-slate-700">{user.email ?? "—"}</td>
-                    <td className="px-3 py-3">
+                    <td className="px-6 py-4 text-slate-700">{user.email ?? "—"}</td>
+                    <td className="px-6 py-4">
                       <Select
                         value={user.role}
                         onChange={(event) =>
@@ -114,15 +133,17 @@ export default function AdminUsersPage() {
                             event.target.value as Role,
                           )
                         }
+                        className="max-w-[10rem]"
                       >
                         <option value="EDITOR">EDITOR</option>
                         <option value="ADMIN">ADMIN</option>
                       </Select>
                     </td>
-                    <td className="px-3 py-3 text-end">
-                      <GhostButton onClick={() => void onRevoke(user._id)}>
+                    <td className="px-6 py-4 text-end">
+                      <DangerButton onClick={() => void onRevoke(user._id)}>
+                        <Trash className="size-4" strokeWidth={2} />
                         Revoke
-                      </GhostButton>
+                      </DangerButton>
                     </td>
                   </tr>
                 ))}
@@ -134,7 +155,12 @@ export default function AdminUsersPage() {
 
       <Panel
         title="Grant access"
-        description="Paste the Better Auth user ID (found under the betterAuth users table in the Convex dashboard) and assign a role."
+        description="Give an existing account access to the content manager."
+        actions={
+          <span className="flex size-9 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+            <KeyRound className="size-4" strokeWidth={2} />
+          </span>
+        }
       >
         <div className="grid gap-5 sm:grid-cols-3">
           <Field label="User ID">
@@ -161,8 +187,9 @@ export default function AdminUsersPage() {
             </Select>
           </Field>
         </div>
-        <div className="mt-4">
+        <div className="mt-5">
           <PrimaryButton onClick={onSubmit} disabled={busy || !userId.trim()}>
+            {busy ? <Spinner /> : <UserPlus className="size-4" strokeWidth={2.5} />}
             {busy ? "Saving…" : "Grant role"}
           </PrimaryButton>
         </div>

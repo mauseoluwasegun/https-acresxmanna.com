@@ -31,6 +31,23 @@ export const pageSectionValidator = v.object({
   body: v.string(),
 });
 
+/** Whether a document was written by a person or produced by AI translation. */
+export const translatedByValidator = v.union(
+  v.literal("HUMAN"),
+  v.literal("MACHINE"),
+);
+
+/**
+ * Every locale version of one piece of content shares a `translationGroup`, so
+ * the machine translations created from an English source can be found (and
+ * replaced) without guessing at slugs.
+ */
+const translationFields = {
+  translationGroup: v.optional(v.string()),
+  sourceLocale: v.optional(localeValidator),
+  translatedBy: v.optional(translatedByValidator),
+};
+
 export default defineSchema({
   /**
    * Roles are kept in our own table keyed by the Better Auth user id rather
@@ -52,23 +69,31 @@ export default defineSchema({
     sections: v.array(pageSectionValidator),
     status: statusValidator,
     updatedBy: v.optional(v.string()),
+    ...translationFields,
   })
     .index("by_slug_locale", ["slug", "locale"])
-    .index("by_locale_status", ["locale", "status"]),
+    .index("by_locale_status", ["locale", "status"])
+    .index("by_translationGroup", ["translationGroup", "locale"]),
 
   jobPostings: defineTable({
     slug: v.string(),
     locale: localeValidator,
     title: v.string(),
     department: v.string(),
+    // Stable, language-independent key for the team. The displayed `department`
+    // label is translated per locale, but grouping in the listing uses this so
+    // every language groups roles identically.
+    departmentKey: v.optional(v.string()),
     location: v.string(),
     employmentType: v.string(),
     description: v.string(),
     status: statusValidator,
     updatedBy: v.optional(v.string()),
+    ...translationFields,
   })
     .index("by_slug_locale", ["slug", "locale"])
-    .index("by_locale_status", ["locale", "status"]),
+    .index("by_locale_status", ["locale", "status"])
+    .index("by_translationGroup", ["translationGroup", "locale"]),
 
   blogPosts: defineTable({
     slug: v.string(),
@@ -83,10 +108,12 @@ export default defineSchema({
     status: statusValidator,
     publishedAt: v.optional(v.number()),
     updatedBy: v.optional(v.string()),
+    ...translationFields,
   })
     .index("by_slug_locale", ["slug", "locale"])
     .index("by_locale_status", ["locale", "status"])
-    .index("by_publishedAt", ["publishedAt"]),
+    .index("by_publishedAt", ["publishedAt"])
+    .index("by_translationGroup", ["translationGroup", "locale"]),
 
   mediaAssets: defineTable({
     storageId: v.id("_storage"),

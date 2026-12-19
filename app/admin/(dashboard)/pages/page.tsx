@@ -3,54 +3,87 @@
 import Link from "next/link";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
-import { Panel, StatusBadge } from "@/components/admin/ui";
+import { FileText, Plus } from "lucide-react";
+import {
+  EmptyState,
+  PageHeader,
+  Panel,
+  PrimaryLink,
+  Skeleton,
+  StatusBadge,
+} from "@/components/admin/ui";
 
 export default function AdminPagesListPage() {
   const pages = useQuery(api.pages.listAll);
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-2xl font-bold text-slate-900">Pages</h1>
-        <Link
-          href="/admin/pages/new"
-          className="rounded-soft bg-terracotta-500 px-4 py-2.5 text-sm font-bold text-white hover:bg-terracotta-600"
-        >
-          New page
-        </Link>
-      </div>
+      <PageHeader
+        title="Pages"
+        description="Static content pages rendered on the public site."
+        actions={
+          <PrimaryLink href="/admin/pages/new">
+            <Plus className="size-4" strokeWidth={2.5} />
+            New page
+          </PrimaryLink>
+        }
+      />
 
-      <Panel title="All pages">
+      <Panel padded={false}>
         {pages === undefined ? (
-          <p className="text-sm text-slate-500">Loading…</p>
+          <div className="space-y-3 p-6">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <Skeleton key={index} className="h-9 w-full" />
+            ))}
+          </div>
         ) : pages.length === 0 ? (
-          <p className="text-sm text-slate-500">
-            No pages yet. Create your first page to get started.
-          </p>
+          <EmptyState
+            icon={FileText}
+            title="No pages yet"
+            description="Create your first page to start building out the site."
+            actions={
+              <PrimaryLink href="/admin/pages/new">
+                <Plus className="size-4" strokeWidth={2.5} />
+                New page
+              </PrimaryLink>
+            }
+          />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-start text-sm">
+            <table className="w-full min-w-[720px] text-start text-sm">
               <thead>
-                <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-400">
-                  <th className="px-3 py-2 text-start">Title</th>
-                  <th className="px-3 py-2 text-start">Slug</th>
-                  <th className="px-3 py-2 text-start">Locale</th>
-                  <th className="px-3 py-2 text-start">Status</th>
-                  <th className="px-3 py-2 text-end">Edit</th>
+                <tr className="border-b border-slate-100 bg-slate-50/70">
+                  <th className="px-6 py-3 text-start text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Title
+                  </th>
+                  <th className="px-6 py-3 text-start text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Slug
+                  </th>
+                  <th className="px-6 py-3 text-start text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Locale
+                  </th>
+                  <th className="px-6 py-3 text-start text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Status
+                  </th>
+                  <th className="px-6 py-3 text-end text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Edit
+                  </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-slate-100">
                 {pages.map((page) => (
-                  <tr key={page._id} className="border-b border-slate-100 last:border-0">
-                    <td className="px-3 py-3 font-semibold text-slate-900">
+                  <tr key={page._id} className="transition-colors hover:bg-slate-50/70">
+                    <td className="px-6 py-4 font-semibold text-slate-900">
                       {page.title}
                     </td>
-                    <td className="px-3 py-3 text-slate-500">{page.slug}</td>
-                    <td className="px-3 py-3 text-slate-500">{page.locale}</td>
-                    <td className="px-3 py-3">
+                    <td className="px-6 py-4 font-mono text-xs text-slate-500">
+                      {page.slug}
+                    </td>
+                    <td className="px-6 py-4 text-slate-500">{page.locale}</td>
+                    <td className="px-6 py-4">
                       <StatusBadge status={page.status} />
                     </td>
-                    <td className="px-3 py-3 text-end">
+                    <td className="px-6 py-4 text-end">
                       <Link
                         href={`/admin/pages/${page._id}`}
                         className="font-semibold text-terracotta-600 hover:text-terracotta-700"

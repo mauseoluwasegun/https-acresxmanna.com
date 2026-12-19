@@ -10,6 +10,19 @@ type Entry = { count: number; resetAt: number };
 
 const buckets = new Map<string, Entry>();
 
+/**
+ * Buckets are keyed by client IP, so an attacker rotating addresses would grow
+ * this Map without bound. Sweep expired windows once it gets large enough to
+ * matter — cheaper than a timer, and it keeps the hot path allocation-free.
+ */
+const MAX_BUCKETS = 10_000;
+
+function prune(now: number) {
+  for (const [key, entry] of buckets) {
+    if (entry.resetAt <= now) buckets.delete(key);
+  }
+}
+
 export type RateLimitResult = {
   ok: boolean;
   remaining: number;
@@ -22,6 +35,8 @@ export function rateLimit(
   windowMs: number,
 ): RateLimitResult {
   const now = Date.now();
+  if (buckets.size >= MAX_BUCKETS) prune(now);
+
   const entry = buckets.get(key);
 
   if (!entry || entry.resetAt <= now) {

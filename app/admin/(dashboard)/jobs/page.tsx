@@ -3,54 +3,93 @@
 import Link from "next/link";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
-import { Panel, StatusBadge } from "@/components/admin/ui";
+import { Briefcase, Plus } from "lucide-react";
+import {
+  EmptyState,
+  PageHeader,
+  Panel,
+  PrimaryLink,
+  Skeleton,
+  StatusBadge,
+} from "@/components/admin/ui";
 
 export default function AdminJobsListPage() {
   const jobs = useQuery(api.jobs.listAll);
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-2xl font-bold text-slate-900">Job Postings</h1>
-        <Link
-          href="/admin/jobs/new"
-          className="rounded-soft bg-terracotta-500 px-4 py-2.5 text-sm font-bold text-white hover:bg-terracotta-600"
-        >
-          New job posting
-        </Link>
-      </div>
+      <PageHeader
+        title="Job Postings"
+        description="Open roles shown on the public careers page."
+        actions={
+          <PrimaryLink href="/admin/jobs/new">
+            <Plus className="size-4" strokeWidth={2.5} />
+            New job posting
+          </PrimaryLink>
+        }
+      />
 
-      <Panel title="All postings">
+      <Panel padded={false}>
         {jobs === undefined ? (
-          <p className="text-sm text-slate-500">Loading…</p>
+          <div className="space-y-3 p-6">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <Skeleton key={index} className="h-9 w-full" />
+            ))}
+          </div>
         ) : jobs.length === 0 ? (
-          <p className="text-sm text-slate-500">
-            No job postings yet. Publish a role to list it on the careers page.
-          </p>
+          <EmptyState
+            icon={Briefcase}
+            title="No job postings yet"
+            description="Publish a role to list it on the careers page."
+            actions={
+              <PrimaryLink href="/admin/jobs/new">
+                <Plus className="size-4" strokeWidth={2.5} />
+                New job posting
+              </PrimaryLink>
+            }
+          />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-start text-sm">
+            <table className="w-full min-w-[820px] text-start text-sm">
               <thead>
-                <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-400">
-                  <th className="px-3 py-2 text-start">Title</th>
-                  <th className="px-3 py-2 text-start">Department</th>
-                  <th className="px-3 py-2 text-start">Location</th>
-                  <th className="px-3 py-2 text-start">Locale</th>
-                  <th className="px-3 py-2 text-start">Status</th>
-                  <th className="px-3 py-2 text-end">Edit</th>
+                <tr className="border-b border-slate-100 bg-slate-50/70">
+                  {["Title", "Department", "Location", "Locale", "Status"].map(
+                    (heading) => (
+                      <th
+                        key={heading}
+                        className="px-6 py-3 text-start text-xs font-semibold uppercase tracking-wider text-slate-400"
+                      >
+                        {heading}
+                      </th>
+                    ),
+                  )}
+                  <th className="px-6 py-3 text-end text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Edit
+                  </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-slate-100">
                 {jobs.map((job) => (
-                  <tr key={job._id} className="border-b border-slate-100 last:border-0">
-                    <td className="px-3 py-3 font-semibold text-slate-900">{job.title}</td>
-                    <td className="px-3 py-3 text-slate-500">{job.department}</td>
-                    <td className="px-3 py-3 text-slate-500">{job.location}</td>
-                    <td className="px-3 py-3 text-slate-500">{job.locale}</td>
-                    <td className="px-3 py-3">
+                  <tr key={job._id} className="transition-colors hover:bg-slate-50/70">
+                    <td className="px-6 py-4 font-semibold text-slate-900">
+                      {job.title}
+                    </td>
+                    <td className="px-6 py-4 text-slate-500">{job.department}</td>
+                    <td className="px-6 py-4 text-slate-500">{job.location}</td>
+                    <td className="px-6 py-4">
+                      <span className="inline-flex items-center gap-2 text-slate-500">
+                        {job.locale}
+                        {job.translatedBy === "MACHINE" && (
+                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-slate-500">
+                            auto
+                          </span>
+                        )}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4">
                       <StatusBadge status={job.status} />
                     </td>
-                    <td className="px-3 py-3 text-end">
+                    <td className="px-6 py-4 text-end">
                       <Link
                         href={`/admin/jobs/${job._id}`}
                         className="font-semibold text-terracotta-600 hover:text-terracotta-700"

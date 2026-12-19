@@ -13,8 +13,12 @@ import type * as blog from "../blog.js";
 import type * as http from "../http.js";
 import type * as jobs from "../jobs.js";
 import type * as lib_authz from "../lib/authz.js";
+import type * as lib_gemini from "../lib/gemini.js";
+import type * as lib_translation from "../lib/translation.js";
 import type * as media from "../media.js";
 import type * as pages from "../pages.js";
+import type * as translate from "../translate.js";
+import type * as translateData from "../translateData.js";
 import type * as users from "../users.js";
 
 import type {
@@ -29,8 +33,12 @@ declare const fullApi: ApiFromModules<{
   http: typeof http;
   jobs: typeof jobs;
   "lib/authz": typeof lib_authz;
+  "lib/gemini": typeof lib_gemini;
+  "lib/translation": typeof lib_translation;
   media: typeof media;
   pages: typeof pages;
+  translate: typeof translate;
+  translateData: typeof translateData;
   users: typeof users;
 }>;
 

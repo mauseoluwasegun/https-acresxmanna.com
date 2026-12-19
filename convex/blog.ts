@@ -1,5 +1,7 @@
 import { v } from "convex/values";
-import { mutation, query } from "./_generated/server";
+import { mutation, query, type QueryCtx } from "./_generated/server";
+import { internal } from "./_generated/api";
+import type { Doc } from "./_generated/dataModel";
 import { localeValidator, statusValidator } from "./schema";
 import { requireEditor } from "./lib/authz";
 
@@ -17,33 +19,39 @@ const postFields = {
   publishedAt: v.optional(v.number()),
 };
 
+/** Attaches the resolved cover image URL so listings render in one round trip. */
+async function withCoverUrl(ctx: QueryCtx, post: Doc<"blogPosts">) {
+  return {
+    ...post,
+    coverImageUrl: post.coverImage
+      ? await ctx.storage.getUrl(post.coverImage)
+      : null,
+  };
+}
+
+async function publishedForLocale(ctx: QueryCtx, locale: Doc<"blogPosts">["locale"]) {
+  const posts = await ctx.db
+    .query("blogPosts")
+    .withIndex("by_locale_status", (q) =>
+      q.eq("locale", locale).eq("status", "PUBLISHED"),
+    )
+    .take(200);
+
+  return posts.sort((a, b) => (b.publishedAt ?? 0) - (a.publishedAt ?? 0));
+}
+
 /**
- * Public: published posts for one locale, newest first.
- * Drafts are never returned.
+ * Public: published posts for one locale, newest first. Drafts are never
+ * returned, and a locale with no translation yet falls back to English.
  */
 export const listPublished = query({
   args: { locale: localeValidator },
   handler: async (ctx, { locale }) => {
-    const posts = await ctx.db
-      .query("blogPosts")
-      .withIndex("by_locale_status", (q) =>
-        q.eq("locale", locale).eq("status", "PUBLISHED"),
-      )
-      .take(200);
-
-    const ordered = posts.sort(
-      (a, b) => (b.publishedAt ?? 0) - (a.publishedAt ?? 0),
-    );
-
-    // Resolve cover images once so the listing renders without extra calls.
-    return await Promise.all(
-      ordered.map(async (post) => ({
-        ...post,
-        coverImageUrl: post.coverImage
-          ? await ctx.storage.getUrl(post.coverImage)
-          : null,
-      })),
-    );
+    let posts = await publishedForLocale(ctx, locale);
+    if (posts.length === 0 && locale !== "en") {
+      posts = await publishedForLocale(ctx, "en");
+    }
+    return await Promise.all(posts.map((post) => withCoverUrl(ctx, post)));
   },
 });
 
@@ -57,15 +65,18 @@ export const getPublished = query({
         q.eq("slug", slug).eq("locale", locale),
       )
       .unique();
+    if (doc && doc.status === "PUBLISHED") return await withCoverUrl(ctx, doc);
+    if (locale === "en") return null;
 
-    if (!doc || doc.status !== "PUBLISHED") return null;
-
-    return {
-      ...doc,
-      coverImageUrl: doc.coverImage
-        ? await ctx.storage.getUrl(doc.coverImage)
-        : null,
-    };
+    const fallback = await ctx.db
+      .query("blogPosts")
+      .withIndex("by_slug_locale", (q) =>
+        q.eq("slug", slug).eq("locale", "en"),
+      )
+      .unique();
+    return fallback && fallback.status === "PUBLISHED"
+      ? await withCoverUrl(ctx, fallback)
+      : null;
   },
 });
 
@@ -95,12 +106,23 @@ export const create = mutation({
   handler: async (ctx, args) => {
     const { user } = await requireEditor(ctx);
     const publishedAt =
-      args.status === "PUBLISHED" ? (args.publishedAt ?? Date.now()) : args.publishedAt;
-    return await ctx.db.insert("blogPosts", {
+      args.status === "PUBLISHED"
+        ? (args.publishedAt ?? Date.now())
+        : args.publishedAt;
+
+    const id = await ctx.db.insert("blogPosts", {
       ...args,
       publishedAt,
+      sourceLocale: args.locale,
+      translationGroup: crypto.randomUUID(),
+      translatedBy: "HUMAN",
       updatedBy: user._id,
     });
+
+    if (args.status === "PUBLISHED") {
+      await ctx.scheduler.runAfter(0, internal.translate.post, { id });
+    }
+    return id;
   },
 });
 
@@ -108,13 +130,24 @@ export const update = mutation({
   args: { id: v.id("blogPosts"), ...postFields },
   handler: async (ctx, { id, ...fields }) => {
     const { user } = await requireEditor(ctx);
+    const existing = await ctx.db.get("blogPosts", id);
+    if (!existing) throw new Error("Post not found.");
+
     const publishedAt =
-      fields.status === "PUBLISHED" ? (fields.publishedAt ?? Date.now()) : fields.publishedAt;
+      fields.status === "PUBLISHED"
+        ? (fields.publishedAt ?? Date.now())
+        : fields.publishedAt;
+
     await ctx.db.patch("blogPosts", id, {
       ...fields,
       publishedAt,
+      sourceLocale: existing.sourceLocale ?? fields.locale,
       updatedBy: user._id,
     });
+
+    if (fields.status === "PUBLISHED" && existing.translatedBy !== "MACHINE") {
+      await ctx.scheduler.runAfter(0, internal.translate.post, { id });
+    }
   },
 });
 
@@ -133,13 +166,32 @@ export const setStatus = mutation({
           : existing.publishedAt,
       updatedBy: user._id,
     });
+
+    if (status === "PUBLISHED" && existing.translatedBy !== "MACHINE") {
+      await ctx.scheduler.runAfter(0, internal.translate.post, { id });
+    }
   },
 });
 
+/** Deleting a post also removes every machine translation of it. */
 export const remove = mutation({
   args: { id: v.id("blogPosts") },
   handler: async (ctx, { id }) => {
     await requireEditor(ctx);
+    const doc = await ctx.db.get("blogPosts", id);
+
+    if (doc?.translationGroup) {
+      const siblings = await ctx.db
+        .query("blogPosts")
+        .withIndex("by_translationGroup", (q) =>
+          q.eq("translationGroup", doc.translationGroup),
+        )
+        .take(50);
+      for (const sibling of siblings) {
+        if (sibling._id !== id) await ctx.db.delete("blogPosts", sibling._id);
+      }
+    }
+
     await ctx.db.delete("blogPosts", id);
   },
 });

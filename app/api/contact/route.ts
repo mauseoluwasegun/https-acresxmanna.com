@@ -7,6 +7,7 @@ import {
   buildAutoReplyHtml,
 } from "@/lib/email-templates";
 import { CONTACT_EMAIL } from "@/lib/constants";
+import { clientKey, rateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -40,6 +41,18 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FROM_ADDRESS = "AcresxManna <onboarding@resend.dev>";
 
 export async function POST(request: Request) {
+  // 5 enquiries per 10 minutes per client.
+  const limit = rateLimit(clientKey(request, "contact"), 5, 10 * 60 * 1000);
+  if (!limit.ok) {
+    return NextResponse.json(
+      { error: "Too many submissions. Please try again later." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(limit.retryAfterSeconds) },
+      },
+    );
+  }
+
   let payload: ContactPayload;
 
   try {
@@ -77,6 +90,22 @@ export async function POST(request: Request) {
   if (message.length < 10) {
     return NextResponse.json(
       { error: "Please tell us a little more about what you need" },
+      { status: 400 },
+    );
+  }
+
+  // Cap every free-text field so an oversized body can't be used to exhaust
+  // memory or bloat the outbound email.
+  const tooLong =
+    name.length > 120 ||
+    email.length > 254 ||
+    message.length > 5000 ||
+    (payload.company?.trim().length ?? 0) > 200 ||
+    (payload.product?.trim().length ?? 0) > 200;
+
+  if (tooLong) {
+    return NextResponse.json(
+      { error: "One of the fields is too long. Please shorten it and try again." },
       { status: 400 },
     );
   }
