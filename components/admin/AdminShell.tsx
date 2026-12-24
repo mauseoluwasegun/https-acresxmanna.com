@@ -1,9 +1,12 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useQuery } from "convex/react";
+import { api } from "@/convex/_generated/api";
 import {
+  ArrowUpRight,
   Briefcase,
   ChevronLeft,
   ExternalLink,
@@ -12,6 +15,7 @@ import {
   LogOut,
   Menu,
   Newspaper,
+  Search,
   ShieldCheck,
   Users,
   X,
@@ -53,6 +57,176 @@ function initialsFor(user: CmsUser) {
     .map((part) => part[0])
     .join("")
     .toUpperCase();
+}
+
+const RESULT_ICONS = {
+  Page: FileText,
+  Job: Briefcase,
+  Post: Newspaper,
+} as const;
+
+type SearchResult = {
+  key: string;
+  label: string;
+  hint: string;
+  href: string;
+  kind: keyof typeof RESULT_ICONS;
+};
+
+function AdminSearch() {
+  const router = useRouter();
+  const pages = useQuery(api.pages.listAll);
+  const jobs = useQuery(api.jobs.listAll);
+  const posts = useQuery(api.blog.listAll);
+
+  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const loading = pages === undefined || jobs === undefined || posts === undefined;
+
+  const results = useMemo<SearchResult[]>(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    const hit = (value?: string | null) => (value ?? "").toLowerCase().includes(q);
+    const found: SearchResult[] = [];
+
+    for (const page of pages ?? []) {
+      if (hit(page.title) || hit(page.slug)) {
+        found.push({
+          key: `page-${page._id}`,
+          label: page.title,
+          hint: page.slug,
+          href: `/admin/pages/${page._id}`,
+          kind: "Page",
+        });
+      }
+    }
+    for (const job of jobs ?? []) {
+      if (hit(job.title) || hit(job.department) || hit(job.location)) {
+        found.push({
+          key: `job-${job._id}`,
+          label: job.title,
+          hint: [job.department, job.location].filter(Boolean).join(" · "),
+          href: `/admin/jobs/${job._id}`,
+          kind: "Job",
+        });
+      }
+    }
+    for (const post of posts ?? []) {
+      if (hit(post.title) || hit(post.category)) {
+        found.push({
+          key: `post-${post._id}`,
+          label: post.title,
+          hint: post.category ?? "",
+          href: `/admin/blog/${post._id}`,
+          kind: "Post",
+        });
+      }
+    }
+
+    return found.slice(0, 8);
+  }, [query, pages, jobs, posts]);
+
+  useEffect(() => {
+    function handlePointerDown(event: MouseEvent) {
+      if (!containerRef.current?.contains(event.target as Node)) setOpen(false);
+    }
+    function handleShortcut(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        inputRef.current?.focus();
+        setOpen(true);
+      }
+    }
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleShortcut);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleShortcut);
+    };
+  }, []);
+
+  const hasQuery = query.trim().length > 0;
+  const showResults = open && hasQuery;
+
+  function selectResult(result: SearchResult) {
+    setOpen(false);
+    setQuery("");
+    router.push(result.href);
+  }
+
+  return (
+    <div ref={containerRef} className="relative w-full max-w-md">
+      <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-2 transition-colors focus-within:border-terracotta-400 focus-within:bg-white focus-within:ring-4 focus-within:ring-terracotta-500/10">
+        <Search className="size-4 shrink-0 text-slate-400" strokeWidth={2} />
+        <input
+          ref={inputRef}
+          type="search"
+          value={query}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setOpen(true);
+          }}
+          onFocus={() => setOpen(true)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              setOpen(false);
+              inputRef.current?.blur();
+            }
+          }}
+          placeholder="Search pages, jobs and posts…"
+          aria-label="Search the content manager"
+          className="w-full bg-transparent text-sm text-slate-700 outline-none [&::-webkit-search-cancel-button]:hidden"
+        />
+      </div>
+
+      {showResults && (
+        <div className="absolute inset-x-0 top-full z-40 mt-2 overflow-hidden rounded-soft-lg border border-slate-200 bg-white shadow-xl">
+          {loading ? (
+            <p className="px-4 py-3 text-sm text-slate-400">Searching…</p>
+          ) : results.length === 0 ? (
+            <p className="px-4 py-3 text-sm text-slate-400">
+              No matches for “{query.trim()}”.
+            </p>
+          ) : (
+            <ul className="max-h-80 divide-y divide-slate-100 overflow-y-auto">
+              {results.map((result) => {
+                const ResultIcon = RESULT_ICONS[result.kind];
+                return (
+                  <li key={result.key}>
+                    <button
+                      type="button"
+                      onClick={() => selectResult(result)}
+                      className="flex w-full items-center gap-3 px-4 py-2.5 text-start transition-colors hover:bg-slate-50"
+                    >
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                        <ResultIcon className="size-4" strokeWidth={2} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold text-slate-900">
+                          {result.label}
+                        </span>
+                        <span className="block truncate text-xs text-slate-400">
+                          {result.kind}
+                          {result.hint ? ` · ${result.hint}` : ""}
+                        </span>
+                      </span>
+                      <ArrowUpRight
+                        className="size-4 shrink-0 text-slate-300"
+                        strokeWidth={2}
+                      />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
 }
 
 function SidebarBody({
@@ -271,8 +445,8 @@ export function AdminShell({
       )}
 
       <div className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-slate-200 bg-white/85 px-4 py-3 backdrop-blur lg:px-8">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 flex items-center gap-4 border-b border-slate-200 bg-white/85 px-4 py-3 backdrop-blur lg:px-8">
+          <div className="flex shrink-0 items-center gap-3">
             <button
               type="button"
               aria-label="Open menu"
@@ -285,7 +459,10 @@ export function AdminShell({
               {current}
             </span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="hidden min-w-0 flex-1 justify-center md:flex">
+            <AdminSearch />
+          </div>
+          <div className="ms-auto flex shrink-0 items-center gap-3">
             <span className="hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500 sm:inline">
               {user.email}
             </span>
