@@ -10,6 +10,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// The CMS is auth-gated and must never be prerendered. Without this, a build
+// that runs without Convex env vars would try to statically render /admin and
+// crash inside ConvexClientProvider instead of failing at runtime.
+export const dynamic = "force-dynamic";
+
 /**
  * Root layout for the CMS. `app/admin` sits outside `app/[locale]`, so it is a
  * root layout in its own right and must render `<html>`/`<body>`.
