@@ -12,6 +12,37 @@ import {
 } from "lucide-react";
 import { PageHeader, Panel, PrimaryLink, Skeleton } from "@/components/admin/ui";
 
+type Countable = {
+  _id: string;
+  translationGroup?: string;
+  locale: string;
+  status: string;
+};
+
+/**
+ * Count unique postings rather than locale rows: machine-translated locales
+ * share a `translationGroup` with their source and must not inflate the totals.
+ */
+function countUnique(records: Countable[] | undefined) {
+  if (!records) return { total: undefined, published: undefined };
+
+  const groups = new Map<string, Countable[]>();
+  for (const record of records) {
+    const key = record.translationGroup ?? record._id;
+    const list = groups.get(key);
+    if (list) list.push(record);
+    else groups.set(key, [record]);
+  }
+
+  let published = 0;
+  for (const list of groups.values()) {
+    const source = list.find((record) => record.locale === "en") ?? list[0];
+    if (source?.status === "PUBLISHED") published += 1;
+  }
+
+  return { total: groups.size, published };
+}
+
 export default function AdminOverviewPage() {
   const pages = useQuery(api.pages.listAll);
   const jobs = useQuery(api.jobs.listAll);
@@ -57,10 +88,7 @@ export default function AdminOverviewPage() {
       <div className="grid gap-5 sm:grid-cols-3">
         {sections.map((section) => {
           const Icon = section.icon;
-          const total = section.records?.length;
-          const published = section.records?.filter(
-            (record) => record.status === "PUBLISHED",
-          ).length;
+          const { total, published } = countUnique(section.records);
 
           return (
             <Link
