@@ -834,9 +834,19 @@
         "nameLabel": "Vollständiger Name",
         "emailLabel": "E-Mail-Adresse",
         "phoneLabel": "Telefonnummer",
-        "linkedInLabel": "LinkedIn- oder Portfolio-URL",
+        "cvLabel": "Lebenslauf / CV",
+        "cvHelp": "Nur PDF, bis zu 5 MB",
+        "linkedInLabel": "LinkedIn",
+        "twitterLabel": "X / Twitter",
+        "instagramLabel": "Instagram",
+        "facebookLabel": "Facebook",
+        "tiktokLabel": "TikTok",
+        "portfolioLabel": "Website / Portfolio",
+        "socialHeading": "Soziale Profile",
         "coverLetterLabel": "Anschreiben",
-        "coverLetterPlaceholder": "Teilen Sie Ihre Erfahrung, was Sie an dieser Stelle reizt und was Sie ins Team einbringen würden.",
+        "coverLetterHelp": "PDF, optional, bis zu 5 MB",
+        "chooseFile": "Datei auswählen",
+        "noFileChosen": "Keine Datei ausgewählt",
         "honeypotLabel": "Lassen Sie dieses Feld leer, wenn Sie ein Mensch sind",
         "privacyNote": "Mit Ihrer Bewerbung stimmen Sie zu, dass wir Ihre Angaben zur Prüfung Ihrer Bewerbung verwenden, wie in unserer Datenschutzerklärung erläutert.",
         "submitLabel": "Bewerbung absenden",
@@ -847,7 +857,9 @@
         "errorName": "Bitte geben Sie Ihren Namen ein.",
         "errorEmail": "Bitte geben Sie Ihre E-Mail-Adresse ein.",
         "errorEmailFormat": "Diese E-Mail-Adresse sieht nicht korrekt aus. Könnten Sie sie prüfen?",
-        "errorMessage": "Bitte erzählen Sie uns etwas mehr über sich."
+        "errorCvRequired": "Bitte fügen Sie Ihren Lebenslauf als PDF bei.",
+        "errorCvInvalid": "Ihr Lebenslauf muss eine PDF-Datei mit bis zu 5 MB sein.",
+        "errorCoverInvalid": "Ihr Anschreiben muss eine PDF-Datei mit bis zu 5 MB sein."
       }
     },
     "blog": {

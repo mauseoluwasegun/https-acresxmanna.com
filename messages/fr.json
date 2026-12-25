@@ -754,9 +754,19 @@
         "nameLabel": "Nom complet",
         "emailLabel": "Adresse e-mail",
         "phoneLabel": "Numéro de téléphone",
-        "linkedInLabel": "URL LinkedIn ou portfolio",
+        "cvLabel": "CV / curriculum vitae",
+        "cvHelp": "PDF uniquement, jusqu'à 5 Mo",
+        "linkedInLabel": "LinkedIn",
+        "twitterLabel": "X / Twitter",
+        "instagramLabel": "Instagram",
+        "facebookLabel": "Facebook",
+        "tiktokLabel": "TikTok",
+        "portfolioLabel": "Site web / portfolio",
+        "socialHeading": "Profils sociaux",
         "coverLetterLabel": "Lettre de motivation",
-        "coverLetterPlaceholder": "Partagez votre expérience, ce qui vous attire dans ce poste et ce que vous apporteriez à l'équipe.",
+        "coverLetterHelp": "PDF, facultatif, jusqu'à 5 Mo",
+        "chooseFile": "Choisir un fichier",
+        "noFileChosen": "Aucun fichier choisi",
         "honeypotLabel": "Laissez ce champ vide si vous êtes humain",
         "privacyNote": "En postulant, vous acceptez que nous utilisions vos informations pour examiner votre candidature, comme expliqué dans notre Politique de confidentialité.",
         "submitLabel": "Envoyer la candidature",
@@ -767,7 +777,9 @@
         "errorName": "Veuillez saisir votre nom.",
         "errorEmail": "Veuillez saisir votre adresse e-mail.",
         "errorEmailFormat": "Cette adresse e-mail semble incorrecte. Pourriez-vous la vérifier ?",
-        "errorMessage": "Dites-nous en un peu plus sur vous."
+        "errorCvRequired": "Veuillez joindre votre CV au format PDF.",
+        "errorCvInvalid": "Votre CV doit être un fichier PDF de 5 Mo maximum.",
+        "errorCoverInvalid": "Votre lettre de motivation doit être un fichier PDF de 5 Mo maximum."
       }
     },
     "blog": {

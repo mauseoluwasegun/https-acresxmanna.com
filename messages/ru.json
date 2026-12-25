@@ -756,9 +756,19 @@
         "nameLabel": "Полное имя",
         "emailLabel": "Адрес электронной почты",
         "phoneLabel": "Номер телефона",
-        "linkedInLabel": "Ссылка на LinkedIn или портфолио",
+        "cvLabel": "Резюме / CV",
+        "cvHelp": "Только PDF, до 5 МБ",
+        "linkedInLabel": "LinkedIn",
+        "twitterLabel": "X / Twitter",
+        "instagramLabel": "Instagram",
+        "facebookLabel": "Facebook",
+        "tiktokLabel": "TikTok",
+        "portfolioLabel": "Веб-сайт / портфолио",
+        "socialHeading": "Профили в соцсетях",
         "coverLetterLabel": "Сопроводительное письмо",
-        "coverLetterPlaceholder": "Расскажите о своём опыте, о том, что привлекает вас в этой вакансии, и что вы привнесёте в команду.",
+        "coverLetterHelp": "PDF, необязательно, до 5 МБ",
+        "chooseFile": "Выбрать файл",
+        "noFileChosen": "Файл не выбран",
         "honeypotLabel": "Оставьте это поле пустым, если вы человек",
         "privacyNote": "Отправляя заявку, вы соглашаетесь на использование ваших данных для рассмотрения заявки, как описано в нашей Политике конфиденциальности.",
         "submitLabel": "Отправить заявку",
@@ -769,7 +779,9 @@
         "errorName": "Пожалуйста, укажите ваше имя.",
         "errorEmail": "Пожалуйста, укажите ваш адрес электронной почты.",
         "errorEmailFormat": "Этот адрес электронной почты выглядит некорректно. Не могли бы вы его проверить?",
-        "errorMessage": "Расскажите нам немного больше о себе."
+        "errorCvRequired": "Прикрепите ваше резюме в формате PDF.",
+        "errorCvInvalid": "Ваше резюме должно быть PDF-файлом размером до 5 МБ.",
+        "errorCoverInvalid": "Ваше сопроводительное письмо должно быть PDF-файлом размером до 5 МБ."
       }
     },
     "blog": {

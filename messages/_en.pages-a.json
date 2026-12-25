@@ -674,9 +674,19 @@
         "nameLabel": "Full name",
         "emailLabel": "Email address",
         "phoneLabel": "Phone number",
-        "linkedInLabel": "LinkedIn or portfolio URL",
+        "cvLabel": "CV / résumé",
+        "cvHelp": "PDF only, up to 5 MB",
+        "linkedInLabel": "LinkedIn",
+        "twitterLabel": "X / Twitter",
+        "instagramLabel": "Instagram",
+        "facebookLabel": "Facebook",
+        "tiktokLabel": "TikTok",
+        "portfolioLabel": "Website / portfolio",
+        "socialHeading": "Social profiles",
         "coverLetterLabel": "Cover letter",
-        "coverLetterPlaceholder": "Share your experience, what draws you to this role, and what you would bring to the team.",
+        "coverLetterHelp": "PDF, optional, up to 5 MB",
+        "chooseFile": "Choose file",
+        "noFileChosen": "No file chosen",
         "honeypotLabel": "Leave this field empty if you're human",
         "privacyNote": "By applying you agree to us using your details to review your application, as explained in our Privacy Policy.",
         "submitLabel": "Submit application",
@@ -687,7 +697,9 @@
         "errorName": "Please enter your name.",
         "errorEmail": "Please enter your email address.",
         "errorEmailFormat": "That email does not look right. Could you check it?",
-        "errorMessage": "Please tell us a little more about yourself."
+        "errorCvRequired": "Please attach your CV as a PDF.",
+        "errorCvInvalid": "Your CV must be a PDF file up to 5 MB.",
+        "errorCoverInvalid": "Your cover letter must be a PDF file up to 5 MB."
       }
     },
     "blog": {

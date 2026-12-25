@@ -7,6 +7,7 @@
     --cream-50: 255 255 255;
     --cream-100: 255 255 255;
 
+    --terracotta-400: 133 121 189;
     --terracotta-500: 89 75 154;
     --terracotta-600: 63 52 110;
     --terracotta-700: 47 35 80;
@@ -139,6 +140,18 @@
 
   .product-ticker-track:hover {
     animation-play-state: paused;
+  }
+
+  .careers-phone-input {
+    --PhoneInput-color--focus: rgb(var(--terracotta-500));
+    --PhoneInputCountryFlag-borderColor: rgb(var(--charcoal-900) / 0.2);
+    --PhoneInputCountrySelect-marginRight: 0.6rem;
+  }
+
+  .careers-phone-input .PhoneInputInput {
+    background: transparent;
+    border: 0;
+    outline: none;
   }
 
   .container-page {

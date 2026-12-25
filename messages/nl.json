@@ -762,9 +762,19 @@
         "nameLabel": "Volledige naam",
         "emailLabel": "E-mailadres",
         "phoneLabel": "Telefoonnummer",
-        "linkedInLabel": "LinkedIn- of portfolio-URL",
+        "cvLabel": "CV / curriculum vitae",
+        "cvHelp": "Alleen PDF, tot 5 MB",
+        "linkedInLabel": "LinkedIn",
+        "twitterLabel": "X / Twitter",
+        "instagramLabel": "Instagram",
+        "facebookLabel": "Facebook",
+        "tiktokLabel": "TikTok",
+        "portfolioLabel": "Website / portfolio",
+        "socialHeading": "Sociale profielen",
         "coverLetterLabel": "Motivatiebrief",
-        "coverLetterPlaceholder": "Deel je ervaring, wat je aantrekt in deze functie en wat je aan het team zou bijdragen.",
+        "coverLetterHelp": "PDF, optioneel, tot 5 MB",
+        "chooseFile": "Bestand kiezen",
+        "noFileChosen": "Geen bestand gekozen",
         "honeypotLabel": "Laat dit veld leeg als je een mens bent",
         "privacyNote": "Door te solliciteren stem je ermee in dat wij je gegevens gebruiken om je sollicitatie te beoordelen, zoals uitgelegd in ons Privacybeleid.",
         "submitLabel": "Sollicitatie versturen",
@@ -775,7 +785,9 @@
         "errorName": "Vul je naam in.",
         "errorEmail": "Vul je e-mailadres in.",
         "errorEmailFormat": "Dat e-mailadres ziet er niet goed uit. Kun je het controleren?",
-        "errorMessage": "Vertel ons iets meer over jezelf."
+        "errorCvRequired": "Voeg je cv toe als PDF.",
+        "errorCvInvalid": "Je cv moet een PDF-bestand van maximaal 5 MB zijn.",
+        "errorCoverInvalid": "Je motivatiebrief moet een PDF-bestand van maximaal 5 MB zijn."
       }
     },
     "blog": {

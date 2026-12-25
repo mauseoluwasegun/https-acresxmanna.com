@@ -762,9 +762,19 @@
         "nameLabel": "Nome e cognome",
         "emailLabel": "Indirizzo email",
         "phoneLabel": "Numero di telefono",
-        "linkedInLabel": "URL LinkedIn o portfolio",
+        "cvLabel": "CV / curriculum",
+        "cvHelp": "Solo PDF, fino a 5 MB",
+        "linkedInLabel": "LinkedIn",
+        "twitterLabel": "X / Twitter",
+        "instagramLabel": "Instagram",
+        "facebookLabel": "Facebook",
+        "tiktokLabel": "TikTok",
+        "portfolioLabel": "Sito web / portfolio",
+        "socialHeading": "Profili social",
         "coverLetterLabel": "Lettera di presentazione",
-        "coverLetterPlaceholder": "Condividi la tua esperienza, cosa ti attira di questa posizione e cosa porteresti al team.",
+        "coverLetterHelp": "PDF, facoltativo, fino a 5 MB",
+        "chooseFile": "Scegli file",
+        "noFileChosen": "Nessun file selezionato",
         "honeypotLabel": "Lascia vuoto questo campo se sei umano",
         "privacyNote": "Candidandoti, accetti che utilizziamo i tuoi dati per esaminare la tua candidatura, come spiegato nella nostra Informativa sulla privacy.",
         "submitLabel": "Invia candidatura",
@@ -775,7 +785,9 @@
         "errorName": "Inserisci il tuo nome.",
         "errorEmail": "Inserisci il tuo indirizzo email.",
         "errorEmailFormat": "Questo indirizzo email non sembra corretto. Puoi verificarlo?",
-        "errorMessage": "Raccontaci qualcosa in più su di te."
+        "errorCvRequired": "Allega il tuo CV in formato PDF.",
+        "errorCvInvalid": "Il tuo CV deve essere un file PDF fino a 5 MB.",
+        "errorCoverInvalid": "La tua lettera di presentazione deve essere un file PDF fino a 5 MB."
       }
     },
     "blog": {

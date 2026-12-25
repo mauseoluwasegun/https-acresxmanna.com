@@ -762,9 +762,19 @@
         "nameLabel": "全名",
         "emailLabel": "电子邮箱",
         "phoneLabel": "电话号码",
-        "linkedInLabel": "LinkedIn 或作品集链接",
+        "cvLabel": "简历 / CV",
+        "cvHelp": "仅限 PDF，最大 5 MB",
+        "linkedInLabel": "LinkedIn",
+        "twitterLabel": "X / Twitter",
+        "instagramLabel": "Instagram",
+        "facebookLabel": "Facebook",
+        "tiktokLabel": "TikTok",
+        "portfolioLabel": "网站 / 作品集",
+        "socialHeading": "社交资料",
         "coverLetterLabel": "求职信",
-        "coverLetterPlaceholder": "分享你的经验、你为什么被这个职位吸引，以及你能为团队带来什么。",
+        "coverLetterHelp": "PDF，可选，最大 5 MB",
+        "chooseFile": "选择文件",
+        "noFileChosen": "未选择文件",
         "honeypotLabel": "如果你是真人，请将此字段留空",
         "privacyNote": "提交申请即表示你同意我们使用你的信息来审核你的申请，具体如我们的隐私政策所述。",
         "submitLabel": "提交申请",
@@ -775,7 +785,9 @@
         "errorName": "请输入你的姓名。",
         "errorEmail": "请输入你的电子邮箱。",
         "errorEmailFormat": "该邮箱看起来不正确。请检查一下好吗？",
-        "errorMessage": "请再多介绍一些关于你自己的信息。"
+        "errorCvRequired": "请以 PDF 格式附上你的简历。",
+        "errorCvInvalid": "你的简历必须是最大 5 MB 的 PDF 文件。",
+        "errorCoverInvalid": "你的求职信必须是最大 5 MB 的 PDF 文件。"
       }
     },
     "blog": {

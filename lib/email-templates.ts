@@ -313,7 +313,13 @@ export type ApplicationEmailData = {
   email: string;
   phone?: string;
   linkedIn?: string;
-  coverLetter: string;
+  twitter?: string;
+  instagram?: string;
+  facebook?: string;
+  tiktok?: string;
+  portfolio?: string;
+  cvFilename?: string;
+  coverLetterFilename?: string;
   receivedAt: string;
 };
 
@@ -334,6 +340,16 @@ export function buildApplicationHtml(data: ApplicationEmailData): string {
   if (data.phone) rows.push({ label: "Phone", value: escapeHtml(data.phone) });
   if (data.linkedIn)
     rows.push({ label: "LinkedIn", value: escapeHtml(data.linkedIn) });
+  if (data.twitter)
+    rows.push({ label: "X / Twitter", value: escapeHtml(data.twitter) });
+  if (data.instagram)
+    rows.push({ label: "Instagram", value: escapeHtml(data.instagram) });
+  if (data.facebook)
+    rows.push({ label: "Facebook", value: escapeHtml(data.facebook) });
+  if (data.tiktok)
+    rows.push({ label: "TikTok", value: escapeHtml(data.tiktok) });
+  if (data.portfolio)
+    rows.push({ label: "Website / portfolio", value: escapeHtml(data.portfolio) });
 
   rows.push({
     label: "Received At",
@@ -381,9 +397,12 @@ export function buildApplicationHtml(data: ApplicationEmailData): string {
           </tr>
           <tr>
             <td style="padding:16px 32px 24px;">
-              <h2 style="margin:0 0 12px;font-size:15px;font-weight:700;color:#1a1a1a;">Cover letter</h2>
+              <h2 style="margin:0 0 12px;font-size:15px;font-weight:700;color:#1a1a1a;">Attachments</h2>
               <div style="background-color:#faf8f4;border-radius:12px;padding:20px;border-left:4px solid #594B9A;">
-                <p style="margin:0;font-size:15px;line-height:1.65;color:#333;white-space:pre-wrap;">${escapeHtml(data.coverLetter)}</p>
+                <ul style="margin:0;padding-left:18px;font-size:15px;line-height:1.65;color:#333;">
+                  ${data.cvFilename ? `<li>CV — ${escapeHtml(data.cvFilename)}</li>` : ""}
+                  ${data.coverLetterFilename ? `<li>Cover letter — ${escapeHtml(data.coverLetterFilename)}</li>` : ""}
+                </ul>
               </div>
             </td>
           </tr>

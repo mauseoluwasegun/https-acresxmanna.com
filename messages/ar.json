@@ -834,9 +834,19 @@
         "nameLabel": "الاسم الكامل",
         "emailLabel": "البريد الإلكتروني",
         "phoneLabel": "رقم الهاتف",
-        "linkedInLabel": "رابط LinkedIn أو ملف الأعمال",
+        "cvLabel": "السيرة الذاتية / CV",
+        "cvHelp": "PDF فقط، بحد أقصى 5 ميجابايت",
+        "linkedInLabel": "LinkedIn",
+        "twitterLabel": "X / Twitter",
+        "instagramLabel": "Instagram",
+        "facebookLabel": "Facebook",
+        "tiktokLabel": "TikTok",
+        "portfolioLabel": "الموقع الإلكتروني / ملف الأعمال",
+        "socialHeading": "حسابات التواصل الاجتماعي",
         "coverLetterLabel": "رسالة التغطية",
-        "coverLetterPlaceholder": "شارك خبرتك وما يجذبك إلى هذه الوظيفة وما ستقدمه للفريق.",
+        "coverLetterHelp": "PDF، اختياري، بحد أقصى 5 ميجابايت",
+        "chooseFile": "اختر ملفًا",
+        "noFileChosen": "لم يتم اختيار أي ملف",
         "honeypotLabel": "اترك هذا الحقل فارغًا إذا كنت إنسانًا",
         "privacyNote": "بالتقديم، فإنك توافق على استخدامنا لبياناتك لمراجعة طلبك، كما هو موضح في سياسة الخصوصية.",
         "submitLabel": "إرسال الطلب",
@@ -847,7 +857,9 @@
         "errorName": "يرجى إدخال اسمك.",
         "errorEmail": "يرجى إدخال بريدك الإلكتروني.",
         "errorEmailFormat": "لا يبدو هذا البريد الإلكتروني صحيحًا. هل يمكنك التحقق منه؟",
-        "errorMessage": "يرجى إخبارنا بقليل المزيد عن نفسك."
+        "errorCvRequired": "يرجى إرفاق سيرتك الذاتية بصيغة PDF.",
+        "errorCvInvalid": "يجب أن تكون سيرتك الذاتية ملف PDF بحد أقصى 5 ميجابايت.",
+        "errorCoverInvalid": "يجب أن تكون رسالة التغطية ملف PDF بحد أقصى 5 ميجابايت."
       }
     },
     "blog": {
