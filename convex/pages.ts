@@ -13,6 +13,7 @@ const pageFields = {
   locale: localeValidator,
   title: v.string(),
   sections: v.array(pageSectionValidator),
+  coverImage: v.optional(v.id("_storage")),
   status: statusValidator,
 };
 
@@ -105,6 +106,10 @@ export const update = mutation({
     await ctx.db.patch("pages", id, {
       ...fields,
       sourceLocale: existing.sourceLocale ?? fields.locale,
+      // Saving from the editor makes this version human-authored. That claims
+      // ownership of a machine translation the editor has just rewritten, so a
+      // later re-publish of the source can never overwrite their work.
+      translatedBy: "HUMAN",
       updatedBy: user._id,
     });
 

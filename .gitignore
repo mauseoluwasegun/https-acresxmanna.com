@@ -44,3 +44,6 @@ test_logo_*
 
 # local dev/server logs
 *.log
+
+# Noodle runtime state
+.noodle/

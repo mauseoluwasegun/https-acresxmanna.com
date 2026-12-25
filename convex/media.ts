@@ -61,11 +61,17 @@ export const getUrl = query({
   handler: async (ctx, { storageId }) => await ctx.storage.getUrl(storageId),
 });
 
-/** Admin: list uploaded files. */
+/** Admin: list uploaded files, newest first, with their served URLs. */
 export const list = query({
   args: {},
   handler: async (ctx) => {
     await requireEditor(ctx);
-    return await ctx.db.query("mediaAssets").take(200);
+    const assets = await ctx.db.query("mediaAssets").order("desc").take(200);
+    return await Promise.all(
+      assets.map(async (asset) => ({
+        ...asset,
+        url: await ctx.storage.getUrl(asset.storageId),
+      })),
+    );
   },
 });

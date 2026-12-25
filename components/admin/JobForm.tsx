@@ -8,6 +8,7 @@ import type { Doc, Id } from "@/convex/_generated/dataModel";
 import { routing } from "@/i18n/routing";
 import { Save, Trash } from "lucide-react";
 import { RichTextEditor } from "@/components/admin/RichTextEditor";
+import { MediaUpload } from "@/components/admin/MediaUpload";
 import {
   Alert,
   DangerButton,
@@ -73,6 +74,9 @@ function JobFormFields({
   );
   const [description, setDescription] = useState(job?.description ?? "");
   const [status, setStatus] = useState<Status>((job?.status as Status) ?? "DRAFT");
+  const [coverImage, setCoverImage] = useState<Id<"_storage"> | undefined>(
+    job?.coverImage,
+  );
 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -89,6 +93,7 @@ function JobFormFields({
         location,
         employmentType,
         description,
+        coverImage,
         status,
       };
 
@@ -214,6 +219,21 @@ function JobFormFields({
             </Select>
           </Field>
         </div>
+      </Panel>
+
+      <Panel title="Cover image">
+        <MediaUpload
+          storageId={coverImage}
+          onUploaded={(storageId) => setCoverImage(storageId)}
+          label={coverImage ? "Replace image" : "Upload image"}
+        />
+        {coverImage && (
+          <div className="mt-3">
+            <GhostButton onClick={() => setCoverImage(undefined)}>
+              Remove image
+            </GhostButton>
+          </div>
+        )}
       </Panel>
 
       <Panel title="Description">

@@ -53,6 +53,7 @@ export const upsertPage = internalMutation({
       await ctx.db.patch("pages", existing._id, {
         ...fields,
         slug: source.slug,
+        coverImage: source.coverImage,
         status: source.status,
         translatedBy: "MACHINE",
       });
@@ -62,6 +63,7 @@ export const upsertPage = internalMutation({
     return await ctx.db.insert("pages", {
       ...fields,
       slug: source.slug,
+      coverImage: source.coverImage,
       locale: targetLocale,
       status: source.status,
       sourceLocale: source.sourceLocale ?? source.locale,
@@ -102,6 +104,7 @@ export const upsertJob = internalMutation({
         ...fields,
         slug: source.slug,
         departmentKey: source.departmentKey,
+        coverImage: source.coverImage,
         status: source.status,
         translatedBy: "MACHINE",
       });
@@ -113,6 +116,7 @@ export const upsertJob = internalMutation({
       slug: source.slug,
       locale: targetLocale,
       departmentKey: source.departmentKey,
+      coverImage: source.coverImage,
       status: source.status,
       sourceLocale: source.sourceLocale ?? source.locale,
       translationGroup: group,

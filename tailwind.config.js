@@ -19,6 +19,7 @@ module.exports = {
           100: "rgb(var(--cream-100) / 1)",
         },
         terracotta: {
+          400: "rgb(var(--terracotta-400) / 1)",
           500: "rgb(var(--terracotta-500) / 1)",
           600: "rgb(var(--terracotta-600) / 1)",
           700: "rgb(var(--terracotta-700) / 1)",

@@ -1,11 +1,13 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
-import { Briefcase, Plus } from "lucide-react";
+import { Briefcase, Eye, EyeOff, Plus } from "lucide-react";
 import {
   EmptyState,
+  GhostButton,
   PageHeader,
   Panel,
   PrimaryLink,
@@ -15,6 +17,31 @@ import {
 
 export default function AdminJobsListPage() {
   const jobs = useQuery(api.jobs.listAll);
+  const [showTranslations, setShowTranslations] = useState(false);
+
+  // Collapse each translation group to its English source row. The machine
+  // translated locales stay hidden until an admin reveals them.
+  const visibleJobs = useMemo(() => {
+    if (!jobs) return [];
+    if (showTranslations) return jobs;
+
+    const groups = new Map<string, NonNullable<typeof jobs>>();
+    for (const job of jobs) {
+      const key = job.translationGroup ?? job.slug;
+      const list = groups.get(key);
+      if (list) list.push(job);
+      else groups.set(key, [job]);
+    }
+
+    const rows: NonNullable<typeof jobs> = [];
+    for (const list of groups.values()) {
+      const source = list.find((job) => job.locale === "en") ?? list[0];
+      if (source) rows.push(source);
+    }
+    return rows;
+  }, [jobs, showTranslations]);
+
+  const hiddenCount = jobs ? jobs.length - visibleJobs.length : 0;
 
   return (
     <div className="space-y-6">
@@ -22,10 +49,27 @@ export default function AdminJobsListPage() {
         title="Job Postings"
         description="Open roles shown on the public careers page."
         actions={
-          <PrimaryLink href="/admin/jobs/new">
-            <Plus className="size-4" strokeWidth={2.5} />
-            New job posting
-          </PrimaryLink>
+          <>
+            <GhostButton
+              onClick={() => setShowTranslations((value) => !value)}
+              aria-pressed={showTranslations}
+            >
+              {showTranslations ? (
+                <EyeOff className="size-4" strokeWidth={2.25} />
+              ) : (
+                <Eye className="size-4" strokeWidth={2.25} />
+              )}
+              {showTranslations
+                ? "Hide translations"
+                : hiddenCount > 0
+                  ? `Show translations (${hiddenCount})`
+                  : "Show translations"}
+            </GhostButton>
+            <PrimaryLink href="/admin/jobs/new">
+              <Plus className="size-4" strokeWidth={2.5} />
+              New job posting
+            </PrimaryLink>
+          </>
         }
       />
 
@@ -69,7 +113,7 @@ export default function AdminJobsListPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {jobs.map((job) => (
+                {visibleJobs.map((job) => (
                   <tr key={job._id} className="transition-colors hover:bg-slate-50/70">
                     <td className="px-6 py-4 font-semibold text-slate-900">
                       {job.title}

@@ -7,6 +7,7 @@ import { api } from "@/convex/_generated/api";
 import type { Doc, Id } from "@/convex/_generated/dataModel";
 import { routing } from "@/i18n/routing";
 import { Save, Trash } from "lucide-react";
+import { MediaUpload } from "@/components/admin/MediaUpload";
 import {
   Alert,
   DangerButton,
@@ -65,6 +66,9 @@ function PageFormFields({
   const [sections, setSections] = useState<Section[]>(
     page && page.sections.length ? page.sections : [{ ...EMPTY_SECTION }],
   );
+  const [coverImage, setCoverImage] = useState<Id<"_storage"> | undefined>(
+    page?.coverImage,
+  );
 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -86,7 +90,7 @@ function PageFormFields({
       const cleaned = sections.filter(
         (section) => section.heading.trim() || section.body.trim(),
       );
-      const fields = { slug, locale, title, sections: cleaned, status };
+      const fields = { slug, locale, title, sections: cleaned, coverImage, status };
 
       if (pageId) {
         await updatePage({ id: pageId, ...fields });
@@ -180,6 +184,21 @@ function PageFormFields({
             </Select>
           </Field>
         </div>
+      </Panel>
+
+      <Panel title="Cover image">
+        <MediaUpload
+          storageId={coverImage}
+          onUploaded={(storageId) => setCoverImage(storageId)}
+          label={coverImage ? "Replace image" : "Upload image"}
+        />
+        {coverImage && (
+          <div className="mt-3">
+            <GhostButton onClick={() => setCoverImage(undefined)}>
+              Remove image
+            </GhostButton>
+          </div>
+        )}
       </Panel>
 
       <Panel

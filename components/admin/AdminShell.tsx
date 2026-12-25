@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   ExternalLink,
   FileText,
+  Image as ImageIcon,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -40,6 +41,7 @@ const NAV_ITEMS: {
   { href: "/admin/pages", label: "Pages", icon: FileText, adminOnly: false },
   { href: "/admin/jobs", label: "Job Postings", icon: Briefcase, adminOnly: false },
   { href: "/admin/blog", label: "Blog Posts", icon: Newspaper, adminOnly: false },
+  { href: "/admin/media", label: "Media", icon: ImageIcon, adminOnly: false },
   { href: "/admin/users", label: "Users & Roles", icon: Users, adminOnly: true },
 ];
 

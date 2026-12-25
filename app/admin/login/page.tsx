@@ -16,7 +16,7 @@ const HIGHLIGHTS = [
 ];
 
 const submitClass =
-  "inline-flex w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(120deg,#574a99_0%,#6d5cb4_100%)] px-6 py-3.5 text-base font-semibold text-white shadow-[0_18px_40px_-16px_rgba(89,75,154,0.9)] transition-[transform,box-shadow,opacity] duration-200 ease-spring-soft hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-14px_rgba(89,75,154,0.95)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-purple-700/30 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0";
+  "inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-br from-terracotta-500 to-terracotta-400 px-6 py-3.5 text-base font-semibold text-white shadow-cta transition-[transform,box-shadow,opacity] duration-200 ease-spring-soft hover:-translate-y-0.5 hover:shadow-cta-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-terracotta-500/30 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -60,7 +60,7 @@ export default function AdminLoginPage() {
       <section className="relative hidden overflow-hidden text-white lg:flex lg:flex-col lg:justify-between">
         <div
           aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(150deg,#3a3070_0%,#574a9a_45%,#8579bd_100%)]"
+          className="absolute inset-0 bg-gradient-to-br from-terracotta-600 via-terracotta-500 to-terracotta-400"
         />
         <div
           aria-hidden
@@ -125,7 +125,7 @@ export default function AdminLoginPage() {
       <section className="flex min-h-screen items-center justify-center bg-slate-50 px-5 py-12 sm:px-8">
         <div className="w-full max-w-md">
           <div className="mb-9 flex items-center gap-3 lg:hidden">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-purple-700">
+            <span className="flex size-10 items-center justify-center rounded-xl bg-terracotta-500">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/brand/acres-manna-symbol-white.svg"
@@ -214,7 +214,7 @@ export default function AdminLoginPage() {
                 setMode(mode === "sign-in" ? "sign-up" : "sign-in");
                 setError(null);
               }}
-              className="font-semibold text-purple-700 underline-offset-4 transition-colors hover:text-purple-700/80 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-700/40 focus-visible:ring-offset-2 rounded-sm"
+              className="font-semibold text-terracotta-600 underline-offset-4 transition-colors hover:text-terracotta-500 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500/40 focus-visible:ring-offset-2 rounded-sm"
             >
               {mode === "sign-in" ? "Create an account" : "Sign in"}
             </button>

@@ -1,5 +1,6 @@
 import { v } from "convex/values";
-import { mutation, query } from "./_generated/server";
+import { internalMutation, mutation, query } from "./_generated/server";
+import { components } from "./_generated/api";
 import { roleValidator } from "./schema";
 import { currentUser, requireAdmin } from "./lib/authz";
 
@@ -73,5 +74,43 @@ export const removeRole = mutation({
   handler: async (ctx, { id }) => {
     await requireAdmin(ctx);
     await ctx.db.delete("userRoles", id);
+  },
+});
+
+/**
+ * Operator bootstrap: grant a CMS role to an existing account, looked up by
+ * email. Internal, so it is never reachable from the browser — run it with the
+ * CLI, which authenticates as a project admin instead:
+ *
+ *   npx convex run users:grantRoleByEmail '{"email":"irokomause@gmail.com"}'
+ */
+export const grantRoleByEmail = internalMutation({
+  args: { email: v.string(), role: v.optional(roleValidator) },
+  handler: async (ctx, { email, role }) => {
+    const account = await ctx.runQuery(components.betterAuth.adapter.findOne, {
+      model: "user",
+      where: [{ field: "email", value: email }],
+    });
+    if (!account) {
+      throw new Error(`No account found for ${email}. Sign up in the CMS first.`);
+    }
+
+    const userId = account._id as string;
+    const nextRole = role ?? "ADMIN";
+    const existing = await ctx.db
+      .query("userRoles")
+      .withIndex("by_userId", (q) => q.eq("userId", userId))
+      .unique();
+
+    if (existing) {
+      await ctx.db.patch("userRoles", existing._id, {
+        role: nextRole,
+        email,
+      });
+      return { userId, role: nextRole, created: false };
+    }
+
+    await ctx.db.insert("userRoles", { userId, email, role: nextRole });
+    return { userId, role: nextRole, created: true };
   },
 });

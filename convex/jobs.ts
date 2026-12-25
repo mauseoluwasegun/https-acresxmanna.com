@@ -13,6 +13,7 @@ const jobFields = {
   location: v.string(),
   employmentType: v.string(),
   description: v.string(),
+  coverImage: v.optional(v.id("_storage")),
   status: statusValidator,
 };
 
@@ -112,6 +113,9 @@ export const update = mutation({
       ...fields,
       departmentKey: slugify(fields.department),
       sourceLocale: existing.sourceLocale ?? fields.locale,
+      // An editor saving a machine translation takes ownership of it, so the
+      // background pipeline will leave their wording alone from now on.
+      translatedBy: "HUMAN",
       updatedBy: user._id,
     });
 

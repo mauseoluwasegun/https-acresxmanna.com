@@ -142,6 +142,9 @@ export const update = mutation({
       ...fields,
       publishedAt,
       sourceLocale: existing.sourceLocale ?? fields.locale,
+      // An editor saving a machine translation takes ownership of it, so the
+      // background pipeline will leave their wording alone from now on.
+      translatedBy: "HUMAN",
       updatedBy: user._id,
     });
 
