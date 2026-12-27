@@ -765,6 +765,8 @@
         "tiktokLabel": "TikTok",
         "portfolioLabel": "Веб-сайт / портфолио",
         "socialHeading": "Профили в соцсетях",
+        "addSocialLabel": "Добавить ещё",
+        "removeSocialLabel": "Удалить",
         "coverLetterLabel": "Сопроводительное письмо",
         "coverLetterHelp": "PDF, необязательно, до 5 МБ",
         "chooseFile": "Выбрать файл",

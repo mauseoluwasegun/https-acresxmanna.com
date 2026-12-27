@@ -1,13 +1,16 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
+import { Plus, X } from "lucide-react";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
+
+type SocialEntry = { id: number; platform: string; url: string };
 
 const inputClass = (hasError: boolean) =>
   cn(
@@ -102,15 +105,46 @@ export function ApplicationForm({
   const [phone, setPhone] = useState<string | undefined>();
   const [, setCvName] = useState("");
   const [, setCoverName] = useState("");
+  const [socials, setSocials] = useState<SocialEntry[]>([
+    { id: 1, platform: "linkedIn", url: "" },
+  ]);
+  const nextSocialId = useRef(2);
 
-  const socialFields = [
-    { name: "linkedIn", label: t("linkedInLabel") },
-    { name: "twitter", label: t("twitterLabel") },
-    { name: "instagram", label: t("instagramLabel") },
-    { name: "facebook", label: t("facebookLabel") },
-    { name: "tiktok", label: t("tiktokLabel") },
-    { name: "portfolio", label: t("portfolioLabel") },
+  const socialOptions = [
+    { value: "linkedIn", label: t("linkedInLabel") },
+    { value: "twitter", label: t("twitterLabel") },
+    { value: "instagram", label: t("instagramLabel") },
+    { value: "facebook", label: t("facebookLabel") },
+    { value: "tiktok", label: t("tiktokLabel") },
+    { value: "portfolio", label: t("portfolioLabel") },
   ];
+
+  function updateSocial(id: number, patch: Partial<Omit<SocialEntry, "id">>) {
+    setSocials((rows) =>
+      rows.map((row) => (row.id === id ? { ...row, ...patch } : row)),
+    );
+  }
+
+  function addSocial() {
+    const id = nextSocialId.current++;
+    setSocials((rows) => {
+      const used = new Set(rows.map((row) => row.platform));
+      const platform =
+        socialOptions.find((option) => !used.has(option.value))?.value ??
+        "portfolio";
+      return [...rows, { id, platform, url: "" }];
+    });
+  }
+
+  function removeSocial(id: number) {
+    setSocials((rows) => rows.filter((row) => row.id !== id));
+  }
+
+  const socialValue = (platform: string) =>
+    socials
+      .filter((row) => row.platform === platform && row.url.trim())
+      .map((row) => row.url.trim())
+      .join(", ");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -152,12 +186,12 @@ export function ApplicationForm({
     payload.set("name", name);
     payload.set("email", email);
     payload.set("phone", phone ?? "");
-    payload.set("linkedIn", String(formData.get("linkedIn") || "").trim());
-    payload.set("twitter", String(formData.get("twitter") || "").trim());
-    payload.set("instagram", String(formData.get("instagram") || "").trim());
-    payload.set("facebook", String(formData.get("facebook") || "").trim());
-    payload.set("tiktok", String(formData.get("tiktok") || "").trim());
-    payload.set("portfolio", String(formData.get("portfolio") || "").trim());
+    payload.set("linkedIn", socialValue("linkedIn"));
+    payload.set("twitter", socialValue("twitter"));
+    payload.set("instagram", socialValue("instagram"));
+    payload.set("facebook", socialValue("facebook"));
+    payload.set("tiktok", socialValue("tiktok"));
+    payload.set("portfolio", socialValue("portfolio"));
     payload.set("honeypot", String(formData.get("website") || ""));
     if (cvFile) payload.set("cv", cvFile);
     if (coverFile) payload.set("coverLetterFile", coverFile);
@@ -178,6 +212,9 @@ export function ApplicationForm({
       setPhone(undefined);
       setCvName("");
       setCoverName("");
+      setSocials([
+        { id: nextSocialId.current++, platform: "linkedIn", url: "" },
+      ]);
     } catch {
       setStatus("error");
     }
@@ -283,28 +320,65 @@ export function ApplicationForm({
         onSelect={setCoverName}
       />
 
-      <fieldset className="space-y-5 rounded-2xl border border-cream-200 p-5">
+      <fieldset className="space-y-4 rounded-2xl border border-cream-200 p-5">
         <legend className="px-1 font-sans text-sm font-bold text-charcoal-900">
           {t("socialHeading")}
         </legend>
-        <div className="grid gap-5 sm:grid-cols-2">
-          {socialFields.map((field) => (
-            <div key={field.name}>
-              <label
-                htmlFor={`apply-${field.name}`}
-                className="mb-2 block font-sans text-sm font-bold text-charcoal-900"
-              >
-                {field.label}
-              </label>
-              <input
-                id={`apply-${field.name}`}
-                name={field.name}
-                type="url"
-                className={inputClass(false)}
-              />
-            </div>
-          ))}
-        </div>
+
+        {socials.map((row) => (
+          <div
+            key={row.id}
+            className="grid gap-3 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)_auto] sm:items-center"
+          >
+            <label className="sr-only" htmlFor={`apply-social-platform-${row.id}`}>
+              {t("socialHeading")}
+            </label>
+            <select
+              id={`apply-social-platform-${row.id}`}
+              value={row.platform}
+              onChange={(event) =>
+                updateSocial(row.id, { platform: event.target.value })
+              }
+              className={cn(inputClass(false), "cursor-pointer")}
+            >
+              {socialOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+
+            <input
+              type="url"
+              value={row.url}
+              onChange={(event) =>
+                updateSocial(row.id, { url: event.target.value })
+              }
+              placeholder="https://"
+              aria-label={socialOptions.find((o) => o.value === row.platform)?.label}
+              className={inputClass(false)}
+            />
+
+            <button
+              type="button"
+              onClick={() => removeSocial(row.id)}
+              disabled={socials.length === 1}
+              aria-label={t("removeSocialLabel")}
+              className="inline-flex size-11 items-center justify-center justify-self-start rounded-2xl border-2 border-cream-200 text-charcoal-700 transition-colors hover:border-red-300 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-cream-200 disabled:hover:text-charcoal-700"
+            >
+              <X className="size-4" strokeWidth={2.5} />
+            </button>
+          </div>
+        ))}
+
+        <button
+          type="button"
+          onClick={addSocial}
+          className="inline-flex items-center gap-2 font-sans text-sm font-bold text-terracotta-600 transition-colors hover:text-terracotta-700"
+        >
+          <Plus className="size-4" strokeWidth={2.5} />
+          {t("addSocialLabel")}
+        </button>
       </fieldset>
 
       <div aria-hidden="true" className="hidden">

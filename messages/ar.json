@@ -843,6 +843,8 @@
         "tiktokLabel": "TikTok",
         "portfolioLabel": "الموقع الإلكتروني / ملف الأعمال",
         "socialHeading": "حسابات التواصل الاجتماعي",
+        "addSocialLabel": "إضافة آخر",
+        "removeSocialLabel": "إزالة",
         "coverLetterLabel": "رسالة التغطية",
         "coverLetterHelp": "PDF، اختياري، بحد أقصى 5 ميجابايت",
         "chooseFile": "اختر ملفًا",

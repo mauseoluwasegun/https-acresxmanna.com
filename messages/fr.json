@@ -763,6 +763,8 @@
         "tiktokLabel": "TikTok",
         "portfolioLabel": "Site web / portfolio",
         "socialHeading": "Profils sociaux",
+        "addSocialLabel": "Ajouter un autre",
+        "removeSocialLabel": "Supprimer",
         "coverLetterLabel": "Lettre de motivation",
         "coverLetterHelp": "PDF, facultatif, jusqu'à 5 Mo",
         "chooseFile": "Choisir un fichier",

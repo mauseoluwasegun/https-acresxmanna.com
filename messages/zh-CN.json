@@ -771,6 +771,8 @@
         "tiktokLabel": "TikTok",
         "portfolioLabel": "网站 / 作品集",
         "socialHeading": "社交资料",
+        "addSocialLabel": "再添加一个",
+        "removeSocialLabel": "移除",
         "coverLetterLabel": "求职信",
         "coverLetterHelp": "PDF，可选，最大 5 MB",
         "chooseFile": "选择文件",

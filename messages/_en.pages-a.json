@@ -683,6 +683,8 @@
         "tiktokLabel": "TikTok",
         "portfolioLabel": "Website / portfolio",
         "socialHeading": "Social profiles",
+        "addSocialLabel": "Add another",
+        "removeSocialLabel": "Remove",
         "coverLetterLabel": "Cover letter",
         "coverLetterHelp": "PDF, optional, up to 5 MB",
         "chooseFile": "Choose file",

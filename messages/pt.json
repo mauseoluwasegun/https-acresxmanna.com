@@ -771,6 +771,8 @@
         "tiktokLabel": "TikTok",
         "portfolioLabel": "Site / portfólio",
         "socialHeading": "Perfis sociais",
+        "addSocialLabel": "Adicionar outro",
+        "removeSocialLabel": "Remover",
         "coverLetterLabel": "Carta de apresentação",
         "coverLetterHelp": "PDF, opcional, até 5 MB",
         "chooseFile": "Escolher arquivo",

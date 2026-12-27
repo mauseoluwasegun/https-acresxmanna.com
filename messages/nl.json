@@ -771,6 +771,8 @@
         "tiktokLabel": "TikTok",
         "portfolioLabel": "Website / portfolio",
         "socialHeading": "Sociale profielen",
+        "addSocialLabel": "Nog een toevoegen",
+        "removeSocialLabel": "Verwijderen",
         "coverLetterLabel": "Motivatiebrief",
         "coverLetterHelp": "PDF, optioneel, tot 5 MB",
         "chooseFile": "Bestand kiezen",
